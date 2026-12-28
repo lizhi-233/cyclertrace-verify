@@ -118,10 +118,10 @@ fn timing(
   }
   let mut start_lo : Double? = before
     .bind(fn(o) { o.time_s })
-    .map(fn(t) { t - e })
-  let mut start_hi = t0 + e
+    .map(fn(t) { sub_bound(t, e, false) })
+  let mut start_hi = add_bound(t0, e, true)
   if first.event == Start || complete_start {
-    start_lo = Some(t0 - e)
+    start_lo = Some(sub_bound(t0, e, false))
   }
   for i in 0..<seg.points.length() {
     let point = seg.points[i]
@@ -130,8 +130,8 @@ fn timing(
       return None
     }
     if point.elapsed_s is Some(s) && point.time_s is Some(t) {
-      let lo = t - s - 2.0 * e
-      let hi = t - s + 2.0 * e
+      let lo = sub_bound(sub_bound(t, s, false), e + e, false)
+      let hi = add_bound(sub_bound(t, s, true), e + e, true)
       if !lo.is_finite() || !hi.is_finite() {
         return None
       }
@@ -144,17 +144,20 @@ fn timing(
       start_hi = min2(start_hi, hi)
     }
   }
-  if start_lo is Some(lo) && lo > start_hi {
+  if !start_hi.is_finite() ||
+    (start_lo is Some(lo) && (!lo.is_finite() || lo > start_hi)) {
     return None
   }
   let exact_end = last.event == End || complete_end
-  let mut end_hi = after.bind(fn(o) { o.time_s }).map(fn(t) { t + e })
+  let mut end_hi = after
+    .bind(fn(o) { o.time_s })
+    .map(fn(t) { add_bound(t, e, true) })
   if exact_end {
-    end_hi = Some(t1 + e)
+    end_hi = Some(add_bound(t1, e, true))
   }
-  let lower = max2(0.0, t1 - e - start_hi)
+  let lower = max2(0.0, sub_bound(sub_bound(t1, e, false), start_hi, false))
   let upper = match (start_lo, end_hi) {
-    (Some(a), Some(b)) => Some(b - a)
+    (Some(a), Some(b)) => Some(sub_bound(b, a, true))
     _ => None
   }
   if !lower.is_finite() || (upper is Some(u) && (!u.is_finite() || u < lower)) {
@@ -183,21 +186,26 @@ fn cutoff_interval(
       o.voltage_V.map(fn(v) { measured_interval(v, p.voltage_error_V) })
     AbsCurrent =>
       o.current_A.map(fn(v) {
-        let lo = max2(0.0, v.abs() - p.current_error_A)
-        { lo, hi: Some(v.abs() + p.current_error_A), }
+        let b = measured_interval(v.abs(), p.current_error_A)
+        { lo: max2(0.0, b.lo), hi: b.hi, }
       })
     Elapsed => {
       if o.elapsed_s is Some(x) {
         return Some({
-          lo: max2(0.0, x - p.time_error_s),
-          hi: Some(x + p.time_error_s),
+          lo: max2(0.0, sub_bound(x, p.time_error_s, false)),
+          hi: Some(add_bound(x, p.time_error_s, true)),
         })
       }
       match (o.time_s, time) {
         (Some(t), Some(b)) =>
           Some({
-            lo: max2(0.0, t - p.time_error_s - b.start_hi),
-            hi: b.start_lo.map(fn(x) { t + p.time_error_s - x }),
+            lo: max2(
+              0.0,
+              sub_bound(sub_bound(t, p.time_error_s, false), b.start_hi, false),
+            ),
+            hi: b.start_lo.map(fn(x) {
+              sub_bound(add_bound(t, p.time_error_s, true), x, true)
+            }),
           })
         _ => None
       }
@@ -233,7 +241,8 @@ fn check_cutoff(
   if reached is Some(w) &&
     w.time_s is Some(a) &&
     last.time_s is Some(b) &&
-    b - a - 2.0 * p.time_error_s > p.stop_latency_s {
+    sub_bound(sub_bound(b, a, false), 2.0 * p.time_error_s, false) >
+    p.stop_latency_s {
     findings.push(
       finding(
         Fail,
@@ -243,7 +252,9 @@ fn check_cutoff(
         Some(state),
         "step continued beyond the allowed delay after an observed cutoff",
         expected,
-        "delay lower bound " + (b - a - 2.0 * p.time_error_s).to_string() + " s",
+        "delay lower bound " +
+        sub_bound(sub_bound(b, a, false), 2.0 * p.time_error_s, false).to_string() +
+        " s",
       ),
     )
     return Fail
@@ -281,7 +292,9 @@ fn check_cutoff(
     let delay_proven = match (reached, t) {
       (Some(w), Some(tm)) =>
         match (w.time_s, tm.end_hi) {
-          (Some(a), Some(b)) => b - a + p.time_error_s <= p.stop_latency_s
+          (Some(a), Some(b)) =>
+            add_bound(sub_bound(b, a, true), p.time_error_s, true) <=
+            p.stop_latency_s
           _ => false
         }
       _ => false
@@ -405,7 +418,7 @@ fn evaluate_segment(
     )
   }
   let closed = last.event == End || complete_end || after is Some(_)
-  let cutoff = if timing_reliable {
+  let cutoff = if timing_reliable && t is Some(_) {
     check_cutoff(p, state, seg, t, closed, findings)
   } else if state.step.cutoff is Some(_) {
     findings.push(
@@ -505,7 +518,12 @@ pub fn verify(
               a.to_string() + " -> " + b.to_string(),
             ),
           )
-        } else if b - a + 2.0 * protocol.time_error_s > protocol.max_gap_s {
+        } else if add_bound(
+            sub_bound(b, a, true),
+            2.0 * protocol.time_error_s,
+            true,
+          ) >
+          protocol.max_gap_s {
           coverage_reliable = false
           findings.push(
             finding(
@@ -516,7 +534,12 @@ pub fn verify(
               None,
               "sampling interval could exceed declared observation limit",
               "<= " + protocol.max_gap_s.to_string() + " s",
-              (b - a + 2.0 * protocol.time_error_s).to_string() + " s",
+              add_bound(
+                sub_bound(b, a, true),
+                2.0 * protocol.time_error_s,
+                true,
+              ).to_string() +
+              " s",
             ),
           )
         }

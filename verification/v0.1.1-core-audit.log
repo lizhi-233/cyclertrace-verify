@@ -1,0 +1,90 @@
+OK tiny nonzero current error at singleton bound: expected insufficient, got insufficient, codes=current_range
+OK tiny current error at one-sided lower bound: expected insufficient, got insufficient, codes=current_range
+OK tiny clock uncertainty: expected insufficient, got insufficient, codes=duration
+OK contradictory event markers: expected insufficient, got insufficient, codes=cutoff_timing,duration
+OK contradictory elapsed evidence: expected insufficient, got insufficient, codes=cutoff_timing,duration
+OK missing voltage not zero: expected insufficient, got insufficient, codes=missing_measurement,voltage_range
+OK time reversal: expected insufficient, got insufficient, codes=ambiguous_alignment,coverage,time_order
+OK record index gap: expected insufficient, got insufficient, codes=coverage,duration,record_gap
+OK definite range violation still survives missing measurement: expected fail, got fail, codes=current_range,missing_measurement,voltage_range
+OK exact inclusive boundaries: expected pass, got pass, codes=
+OK voltage stop definitely too late: expected fail, got fail, codes=late_cutoff
+OK terminal cutoff false at trusted end: expected fail, got fail, codes=cutoff
+OK open terminal cutoff is not early cutoff proof: expected insufficient, got insufficient, codes=cutoff_unclosed,duration,open_end
+OK milliamp conversion: expected pass, got pass, codes=
+OK unsupported ambiguous units: expected error, got error, codes=
+OK decimal underflow not valid zero: expected insufficient, got insufficient, codes=current_range,missing_measurement
+OK milliamp underflow not valid zero: expected insufficient, got insufficient, codes=current_range,missing_measurement
+OK fraction x=-1024.0 e=5.684341886080802e-14 bounds=-1024.0:-1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=5.684341886080802e-14 bounds=-1024.0000000000002:-1023.9999999999999: expected pass, got pass, codes=
+OK fraction x=-1024.0 e=5.684341886080802e-14 bounds=-1024.0:-1023.9999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=5.684341886080802e-14 bounds=-1023.9999999999999:-1023.9999999999998: expected fail, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=2.2737367544323206e-13 bounds=-1024.0:-1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=2.2737367544323206e-13 bounds=-1024.0000000000002:-1023.9999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=2.2737367544323206e-13 bounds=-1024.0:-1023.9999999999995: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=2.2737367544323206e-13 bounds=-1023.9999999999995:-1023.9999999999991: expected fail, got fail, codes=current_range
+OK fraction x=-1024.0 e=0.125 bounds=-1024.0:-1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=0.125 bounds=-1024.0000000000002:-1023.9999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=0.125 bounds=-1024.0:-1023.75: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1024.0 e=0.125 bounds=-1023.75:-1023.5: expected fail, got fail, codes=current_range
+OK fraction x=-1.0 e=5.551115123125783e-17 bounds=-1.0:-1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=5.551115123125783e-17 bounds=-1.0000000000000002:-0.9999999999999999: expected pass, got pass, codes=
+OK fraction x=-1.0 e=5.551115123125783e-17 bounds=-1.0:-0.9999999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=5.551115123125783e-17 bounds=-0.9999999999999999:-0.9999999999999998: expected fail, got insufficient, codes=current_range
+OK fraction x=-1.0 e=2.220446049250313e-16 bounds=-1.0:-1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=2.220446049250313e-16 bounds=-1.0000000000000002:-0.9999999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=2.220446049250313e-16 bounds=-1.0:-0.9999999999999996: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=2.220446049250313e-16 bounds=-0.9999999999999996:-0.9999999999999991: expected fail, got fail, codes=current_range
+OK fraction x=-1.0 e=0.125 bounds=-1.0:-1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=0.125 bounds=-1.0000000000000002:-0.9999999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=0.125 bounds=-1.0:-0.75: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-1.0 e=0.125 bounds=-0.75:-0.5: expected fail, got fail, codes=current_range
+OK fraction x=-0.125 e=6.938893903907228e-18 bounds=-0.125:-0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=6.938893903907228e-18 bounds=-0.12500000000000003:-0.12499999999999999: expected pass, got pass, codes=
+OK fraction x=-0.125 e=6.938893903907228e-18 bounds=-0.125:-0.12499999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=6.938893903907228e-18 bounds=-0.12499999999999999:-0.12499999999999997: expected fail, got insufficient, codes=current_range
+OK fraction x=-0.125 e=2.7755575615628914e-17 bounds=-0.125:-0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=2.7755575615628914e-17 bounds=-0.12500000000000003:-0.12499999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=2.7755575615628914e-17 bounds=-0.125:-0.12499999999999994: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=2.7755575615628914e-17 bounds=-0.12499999999999994:-0.12499999999999989: expected fail, got fail, codes=current_range
+OK fraction x=-0.125 e=0.125 bounds=-0.125:-0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=0.125 bounds=-0.12500000000000003:-0.12499999999999999: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=0.125 bounds=-0.125:0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=-0.125 e=0.125 bounds=0.125:0.375: expected fail, got fail, codes=current_range
+OK fraction x=0.125 e=6.938893903907228e-18 bounds=0.125:0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=6.938893903907228e-18 bounds=0.12499999999999999:0.12500000000000003: expected pass, got pass, codes=
+OK fraction x=0.125 e=6.938893903907228e-18 bounds=0.125:0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=6.938893903907228e-18 bounds=0.125:0.12500000000000003: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=2.7755575615628914e-17 bounds=0.125:0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=2.7755575615628914e-17 bounds=0.12499999999999999:0.12500000000000003: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=2.7755575615628914e-17 bounds=0.125:0.12500000000000006: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=2.7755575615628914e-17 bounds=0.12500000000000006:0.1250000000000001: expected fail, got fail, codes=current_range
+OK fraction x=0.125 e=0.125 bounds=0.125:0.125: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=0.125 bounds=0.12499999999999999:0.12500000000000003: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=0.125 bounds=0.125:0.375: expected insufficient, got insufficient, codes=current_range
+OK fraction x=0.125 e=0.125 bounds=0.375:0.625: expected fail, got fail, codes=current_range
+OK fraction x=1.0 e=5.551115123125783e-17 bounds=1.0:1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=5.551115123125783e-17 bounds=0.9999999999999999:1.0000000000000002: expected pass, got pass, codes=
+OK fraction x=1.0 e=5.551115123125783e-17 bounds=1.0:1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=5.551115123125783e-17 bounds=1.0:1.0000000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=2.220446049250313e-16 bounds=1.0:1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=2.220446049250313e-16 bounds=0.9999999999999999:1.0000000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=2.220446049250313e-16 bounds=1.0:1.0000000000000004: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=2.220446049250313e-16 bounds=1.0000000000000004:1.0000000000000009: expected fail, got fail, codes=current_range
+OK fraction x=1.0 e=0.125 bounds=1.0:1.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=0.125 bounds=0.9999999999999999:1.0000000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=0.125 bounds=1.0:1.25: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1.0 e=0.125 bounds=1.25:1.5: expected fail, got fail, codes=current_range
+OK fraction x=1024.0 e=5.684341886080802e-14 bounds=1024.0:1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=5.684341886080802e-14 bounds=1023.9999999999999:1024.0000000000002: expected pass, got pass, codes=
+OK fraction x=1024.0 e=5.684341886080802e-14 bounds=1024.0:1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=5.684341886080802e-14 bounds=1024.0:1024.0000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=2.2737367544323206e-13 bounds=1024.0:1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=2.2737367544323206e-13 bounds=1023.9999999999999:1024.0000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=2.2737367544323206e-13 bounds=1024.0:1024.0000000000005: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=2.2737367544323206e-13 bounds=1024.0000000000005:1024.000000000001: expected fail, got fail, codes=current_range
+OK fraction x=1024.0 e=0.125 bounds=1024.0:1024.0: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=0.125 bounds=1023.9999999999999:1024.0000000000002: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=0.125 bounds=1024.0:1024.25: expected insufficient, got insufficient, codes=current_range
+OK fraction x=1024.0 e=0.125 bounds=1024.25:1024.5: expected fail, got fail, codes=current_range
+89/89 actual expectations met

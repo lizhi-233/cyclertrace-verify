@@ -56,7 +56,13 @@ pub fn range_verdict(observed : Interval, expected : Bounds) -> Verdict {
 
 ///|
 pub fn measured_interval(value : Double, error : Double) -> Interval {
-  { lo: value - error, hi: Some(value + error), }
+  if !error.is_finite() || error < 0.0 {
+    return { lo: 1.0, hi: Some(0.0), }
+  }
+  {
+    lo: sub_bound(value, error, false),
+    hi: Some(add_bound(value, error, true)),
+  }
 }
 
 ///|

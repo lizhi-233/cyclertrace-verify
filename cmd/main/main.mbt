@@ -1,6 +1,6 @@
 ///|
 let help : String =
-  #|MoonCell Verify 0.1.0
+  #|MoonCell Verify 0.1.1
   #|  verify PROTOCOL TRACE [--format generic|bdf] [--complete] [--report FILE] [--findings FILE]
   #|  compile PROTOCOL [--dot FILE]
   #|  diff OLD NEW
@@ -16,8 +16,21 @@ async fn die(message : String) -> Unit {
 }
 
 ///|
+async fn read_bounded(path : String, limit : Int64) -> String {
+  if !(@fs.kind(path) is Regular) {
+    die("input must be a regular file")
+    abort("unreachable")
+  }
+  if @fs.file_size(path) > limit {
+    die("input file size exceeds limit")
+    abort("unreachable")
+  }
+  @fs.read_text(path)
+}
+
+///|
 async fn load_protocol(path : String) -> @verify.Protocol {
-  let text = @fs.read_text(path)
+  let text = read_bounded(path, 262144L)
   match @verify.compile_protocol(text) {
     Ok(p) => p
     Err(e) => {
@@ -150,18 +163,34 @@ async fn run_cli(args : Array[String]) -> Int32 {
     )
     return 3
   }
+  if opt.paths.length() > 17 {
+    die("batch limit: 16 traces")
+    return 3
+  }
   let p = load_protocol(opt.paths[0])
+  let mut total_bytes = 0L
+  let mut total_rows = 0
   let output : Array[Json] = []
   let mut overall : @verify.Verdict = Pass
   for i in 1..<opt.paths.length() {
     let path = opt.paths[i]
-    let raw = @fs.read_text(path)
+    let raw = read_bounded(path, 8388608L)
+    total_bytes += @fs.file_size(path)
+    if total_bytes > 16777216L {
+      die("batch combined input limit: 16 MiB")
+      return 3
+    }
     let trace = match @verify.import_trace(raw, opt.format) {
       Ok(t) => t
       Err(e) => {
         die(path + ": " + e)
         return 3
       }
+    }
+    total_rows += trace.observations.length()
+    if total_rows > 50000 {
+      die("batch combined observation limit: 50000")
+      return 3
     }
     let r = @verify.verify(p, trace, complete_asserted=opt.complete)
     let content = @verify.report_json(p, r)

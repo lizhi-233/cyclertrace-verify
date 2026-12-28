@@ -74,6 +74,7 @@ pub fn protocol_json(p : Protocol) -> Json {
 pub fn report_json(p : Protocol, r : Report) -> Json {
   Json::object({
     "schema_version": Json::string("1"),
+    "engine_version": Json::string("0.1.1"),
     "scope": Json::string(
       "sampled trace conformance; not continuous-time or battery safety certification",
     ),
@@ -120,6 +121,24 @@ pub fn report_json(p : Protocol, r : Report) -> Json {
 }
 
 ///|
+/// Prevent spreadsheet formula interpretation of untrusted diagnostic text.
+/// JSON remains the lossless exact representation.
+fn spreadsheet_safe(s : String) -> String {
+  let trimmed = s.trim().to_owned()
+  if trimmed.has_prefix("=") ||
+    trimmed.has_prefix("+") ||
+    trimmed.has_prefix("-") ||
+    trimmed.has_prefix("@") ||
+    s.has_prefix("\t") ||
+    s.has_prefix("\r") ||
+    s.has_prefix("\n") {
+    "'" + s
+  } else {
+    s
+  }
+}
+
+///|
 pub fn findings_csv(r : Report) -> String {
   let b = StringBuilder()
   b.write_string(
@@ -134,9 +153,9 @@ pub fn findings_csv(r : Report) -> String {
         f.end_line.to_string(),
         f.state.map(fn(x) { x.to_string() }).unwrap_or(""),
         f.protocol_line.map(fn(x) { x.to_string() }).unwrap_or(""),
-        f.message,
-        f.expected,
-        f.observed,
+        spreadsheet_safe(f.message),
+        spreadsheet_safe(f.expected),
+        spreadsheet_safe(f.observed),
       ]),
     )
   }

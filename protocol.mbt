@@ -125,6 +125,9 @@ fn valid_id(s : String) -> Bool {
 /// Compile the bounded line-based protocol DSL into a deterministic finite state sequence.
 /// No arbitrary scripts, no infinite loops. Repeats are expanded with a strict limit.
 pub fn compile_protocol(src : String) -> Result[Protocol, String] {
+  if src.length() > 256 * 1024 {
+    return Err("protocol text limit exceeded (256 Ki code units)")
+  }
   let mut name = ""
   let mut gap : Double? = None
   let mut ci = 0.0

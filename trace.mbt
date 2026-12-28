@@ -109,7 +109,13 @@ pub fn import_trace(
   text : String,
   format : TraceFormat,
 ) -> Result[Trace, String] {
-  let rows = parse_csv(text)
+  if text.length() > 8 * 1024 * 1024 {
+    return Err("trace text limit exceeded (8 Mi code units)")
+  }
+  let rows = match parse_csv_limited(text, 50001, 128) {
+    Ok(r) => r
+    Err(e) => return Err(e)
+  }
   if rows.length() == 0 {
     return Err("empty trace CSV")
   }
@@ -202,11 +208,16 @@ pub fn import_trace(
     }
     let step = read_field(r.fields, si)
     let t = read_num(r.fields, Some(ti))
-    let current = read_num(r.fields, Some(ci)).map(fn(x) {
+    let current = read_num(r.fields, Some(ci)).bind(fn(x) {
       if milli {
-        x / 1000.0
+        let converted = x / 1000.0
+        if converted == 0.0 && x != 0.0 {
+          None
+        } else {
+          Some(converted)
+        }
       } else {
-        x
+        Some(x)
       }
     })
     let voltage = read_num(r.fields, Some(vi))

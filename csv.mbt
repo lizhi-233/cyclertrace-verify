@@ -12,6 +12,16 @@ pub(all) struct CsvRow {
 /// RFC 4180-style parser, including CRLF, embedded quoted newlines and escaped quotes.
 /// Blank records are ignored. Invalid records are kept as diagnostic barriers.
 pub fn parse_csv(input : String) -> Array[CsvRow] {
+  parse_csv_limited(input, 2147483647, 2147483647).unwrap()
+}
+
+///|
+/// Verification imports reject excessive shape before allocating further rows/fields.
+fn parse_csv_limited(
+  input : String,
+  row_limit : Int32,
+  field_limit : Int32,
+) -> Result[Array[CsvRow], String] {
   let rows : Array[CsvRow] = []
   let chars = input
     .replace_all(old="\r\n", new="\n")
@@ -29,6 +39,9 @@ pub fn parse_csv(input : String) -> Array[CsvRow] {
     i = 1
   }
   while i < chars.length() {
+    if rows.length() > row_limit || fields.length() >= field_limit {
+      return Err("CSV record or field limit exceeded")
+    }
     let c = chars[i]
     if state == 1 {
       if c == '"' {
@@ -108,7 +121,10 @@ pub fn parse_csv(input : String) -> Array[CsvRow] {
       })
     }
   }
-  rows
+  if rows.length() > row_limit || fields.length() > field_limit {
+    return Err("CSV record or field limit exceeded")
+  }
+  Ok(rows)
 }
 
 ///|

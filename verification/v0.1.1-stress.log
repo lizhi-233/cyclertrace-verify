@@ -1,0 +1,11 @@
+50k complete valid rows: exit=0, bytes_in=1227831, bytes_out=1203, time=0.056s, peak_RSS_KiB=26464 (cumulative child peak)
+50k rows each with two definite violations: exit=1, bytes_in=1227831, bytes_out=27356797, time=0.500s, peak_RSS_KiB=211484 (cumulative child peak)
+50,001 rows rejected: exit=3, bytes_in=1227856, bytes_out=0, time=0.023s, peak_RSS_KiB=211484 (cumulative child peak)
+8 MiB plus one byte rejected: exit=3, bytes_in=8388609, bytes_out=0, time=0.002s, peak_RSS_KiB=211484 (cumulative child peak)
+129 columns rejected: exit=3, bytes_in=534, bytes_out=0, time=0.002s, peak_RSS_KiB=211484 (cumulative child peak)
+unclosed quoted row preserved as incomplete: exit=2, bytes_in=75, bytes_out=2855, time=0.003s, peak_RSS_KiB=211484 (cumulative child peak)
+batch combined rows rejected: exit=3, bytes_in=627831, bytes_out=0, time=0.058s, peak_RSS_KiB=211484 (cumulative child peak)
+batch trace count rejected: exit=3, bytes_in=81, bytes_out=0, time=0.003s, peak_RSS_KiB=211484 (cumulative child peak)
+oversize protocol: exit=3
+excess repeat: exit=3
+directory rejected: exit=3

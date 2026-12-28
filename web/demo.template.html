@@ -60,8 +60,8 @@ for(const [id,dest] of [["pfile","protocol"],["tfile","trace"]]){
   const f=e.target.files[0];if(!f)return;
   cancelRead(dest);const token=++fileToken[dest];pending.set(dest,token);$(dest).value="";invalidate("正在读取文件，旧报告已清除。");
   try{
-   const limit=dest==="protocol"?256*1024:20*1024*1024;
-   if(f.size>limit)throw Error("文件超出网页限制："+(dest==="protocol"?"协议 256 KiB":"轨迹 20 MiB"));
+   const limit=dest==="protocol"?256*1024:8*1024*1024;
+   if(f.size>limit)throw Error("文件超出网页限制："+(dest==="protocol"?"协议 256 KiB":"轨迹 8 MiB"));
    const value=await f.text();
    if(fileToken[dest]!==token)return;
    $(dest).value=value;invalidate();
@@ -97,7 +97,7 @@ $("run").addEventListener("click",()=>{
  if(!engine||pending.size>0)return;
  invalidate("验证中…");
  try{
-  if($("protocol").value.length>256*1024||$("trace").value.length>20*1024*1024)throw Error("文本超出网页限制");
+  if($("protocol").value.length>256*1024||$("trace").value.length>8*1024*1024)throw Error("文本超出网页限制");
   const data=JSON.parse(engine.verify_text($("protocol").value,$("trace").value,$("format").value==="bdf"?1:0,$("complete").checked?1:0));
   if(data.error)throw Error(data.error);render(data);
  }catch(e){invalidate("验证未完成，没有可下载的报告。");$("error").textContent=e.message||String(e);}

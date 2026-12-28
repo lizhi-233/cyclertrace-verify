@@ -1,0 +1,18 @@
+MISMATCH tiny nonzero current error at singleton bound: expected insufficient, got pass, codes=
+MISMATCH tiny current error at one-sided lower bound: expected insufficient, got pass, codes=
+MISMATCH tiny clock uncertainty: expected insufficient, got pass, codes=
+MISMATCH contradictory event markers: expected insufficient, got fail, codes=duration,late_cutoff
+MISMATCH contradictory elapsed evidence: expected insufficient, got fail, codes=duration,late_cutoff
+OK missing voltage not zero: expected insufficient, got insufficient, codes=missing_measurement,voltage_range
+OK time reversal: expected insufficient, got insufficient, codes=ambiguous_alignment,coverage,time_order
+OK record index gap: expected insufficient, got insufficient, codes=coverage,duration,record_gap
+OK definite range violation still survives missing measurement: expected fail, got fail, codes=current_range,missing_measurement,voltage_range
+OK exact inclusive boundaries: expected pass, got pass, codes=
+OK voltage stop definitely too late: expected fail, got fail, codes=late_cutoff
+OK terminal cutoff false at trusted end: expected fail, got fail, codes=cutoff
+OK open terminal cutoff is not early cutoff proof: expected insufficient, got insufficient, codes=cutoff_unclosed,duration,open_end
+OK milliamp conversion: expected pass, got pass, codes=
+OK unsupported ambiguous units: expected error, got error, codes=
+MISMATCH decimal underflow not valid zero: expected insufficient, got pass, codes=
+MISMATCH milliamp underflow not valid zero: expected insufficient, got pass, codes=
+10/17 actual expectations met

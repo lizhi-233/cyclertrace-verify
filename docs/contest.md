@@ -1,0 +1,12 @@
+# MoonBit 2026–2027 hackathon: verification checklist
+
+Checked the official site on 2026-12-29 (Asia/Shanghai): https://moonbitlang.github.io/Hackathon2026/
+
+- December season: individual entrants or teams (up to three; team reward shared). Data processing is an eligible direction. Initial review is rolling; on passing it, the organizers offer MoonBit365 tokens valued at RMB 300; completion support is RMB 500 cash only after acceptance. Neither reward is guaranteed.
+- Apply via the official Feishu entry with a public repository and project description; use the entered GitHub account for MoonBit365 login. Join the event group and use the GitHub ID as nickname. User reports already joining a group; registration/login not verified. No registration or publishing was performed.
+- Acceptance: primarily MoonBit, public traceable meaningful commits, issues/PR/update records, runnable README/examples/tests, license and references, entrant able to explain technical decisions (AI assistance permitted). New or existing projects with material in-season contribution; no duplicate/split/trivial modifications.
+- Official site gives **no fixed December registration or acceptance date**, referring to official notices. Full charter linked at https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd was inaccessible through search and timed out from cloud; meeting it remains unverified. Ask the group for exact cutoff, whether pre-registration local history qualifies, whether mooncakes publication is mandatory, any contribution/AI restrictions, and acceptance submission fields. Do not assume December 31, nor assume January cash support identical. Public development is required; local genuine commits alone are not equivalent. Do not backdate, fabricate public issues, or simulate a longer history. Get user approval before public repo creation, registration or release.
+- Sources: [official event page](https://moonbitlang.github.io/Hackathon2026/) (rules and FAQ); [official charter](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd) (not retrieved). No private user data included.
+
+## Review preparation
+Use actual Git log, real test output, a clearly labeled sample and demo; user should run independently and explain interval integration, sign convention, exclusions, and limitations. If official group confirms December deadline passed, wait for next season and verify rules then. Any MoonBit365 token is restricted to entrant's contest use per official terms; no token use here.

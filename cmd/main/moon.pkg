@@ -1,0 +1,7 @@
+import {
+  "batterylab/battery_lab" @lab,
+  "moonbitlang/core/env",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/string",
+}
+pkgtype(kind: "executable")

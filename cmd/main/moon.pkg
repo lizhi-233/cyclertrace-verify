@@ -1,7 +1,8 @@
 import {
-  "mooncell/verify" @verify,
+  "mooncell/verify",
   "moonbitlang/core/env",
   "moonbitlang/core/async/fs",
-  "moonbitlang/core/string",
+  "moonbitlang/core/async/stdio",
 }
+
 pkgtype(kind: "executable")

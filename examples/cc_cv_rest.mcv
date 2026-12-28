@@ -1,0 +1,21 @@
+# Synthetic illustrative protocol; not a recommended battery operating schedule.
+protocol cc_cv_rest
+max_gap_s 2
+stop_latency_s 2
+step CC
+ current_A 0.95 1.05
+ voltage_V 3.0 4.25
+ duration_s 4 4
+ cutoff voltage_V >= 4.2
+end
+step CV
+ current_A 0 1.05
+ voltage_V 4.19 4.21
+ duration_s 4 4
+ cutoff abs_current_A <= 0.1
+end
+step REST
+ current_A -0.005 0.005
+ voltage_V 3.5 4.25
+ duration_s 2 2
+end

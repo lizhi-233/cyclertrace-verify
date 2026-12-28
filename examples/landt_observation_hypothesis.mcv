@@ -1,0 +1,28 @@
+# Example hypothesis for the public SINTEF Li-Gr reference measurement.
+# NOT the manufacturer's or experimenter's recorded intended protocol.
+# Limits chosen for demonstration only; never use as a cell operating schedule.
+protocol landt_observation_hypothesis
+max_gap_s 16
+time_error_s 0.05
+voltage_error_V 0.0001
+current_error_A 0.000001
+step 1
+ current_A -0.000002 0.000002
+ voltage_V 0.0 4.0
+ duration_s 43199 43201
+end
+step 2
+ current_A -0.00021 -0.00019
+ voltage_V 0.0 4.0
+ duration_s 0 200000
+end
+step 3
+ current_A 0.00019 0.00021
+ voltage_V 0.0 4.0
+ duration_s 0 200000
+end
+step 2
+ current_A -0.00021 -0.00019
+ voltage_V 0.0 4.0
+ duration_s 0 200000
+end

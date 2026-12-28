@@ -1,0 +1,9 @@
+time_s,step,current_A,voltage_V,step_time_s,event,record_index
+0,CC,1,3.5,0,start,1
+2,CC,1.3,3.8,2,sample,2
+4,CC,1,4.2,4,end,3
+4,CV,0.8,4.2,0,start,4
+6,CV,0.4,4.2,2,sample,5
+8,CV,0.05,4.2,4,end,6
+8,REST,0,4.1,0,start,7
+10,REST,0,4.0,2,end,8

@@ -1,0 +1,9 @@
+Test Time / s,Step ID,Current / A,Voltage / V,Step Time / s,Record Index / 1,event
+0,CC,1,3.5,0,1,start
+2,CC,1,3.8,2,2,sample
+4,CC,1,4.2,4,3,end
+4,CV,0.8,4.2,0,4,start
+6,CV,0.4,4.2,2,5,sample
+8,CV,0.05,4.2,4,6,end
+8,REST,0,4.1,0,7,start
+10,REST,0,4.0,2,8,end

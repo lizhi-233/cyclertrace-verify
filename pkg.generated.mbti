@@ -1,6 +1,10 @@
 // Generated file, DON'T EDIT IT
 package "mooncell/verify"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn combine(Verdict, Verdict) -> Verdict
 
@@ -9,6 +13,10 @@ pub fn compile_protocol(String) -> Result[Protocol, String]
 pub fn csv_escape(String) -> String
 
 pub fn csv_record(Array[String]) -> String
+
+pub fn diff_protocol(Protocol, Protocol) -> @json.Json
+
+pub fn findings_csv(Report) -> String
 
 pub fn import_trace(String, TraceFormat) -> Result[Trace, String]
 
@@ -20,7 +28,13 @@ pub fn number(String) -> Double?
 
 pub fn parse_csv(String) -> Array[CsvRow]
 
+pub fn protocol_dot(Protocol) -> String
+
+pub fn protocol_json(Protocol) -> @json.Json
+
 pub fn range_verdict(Interval, Bounds) -> Verdict
+
+pub fn report_json(Protocol, Report) -> @json.Json
 
 pub fn threshold_verdict(Interval, Comparison, Double) -> Verdict
 

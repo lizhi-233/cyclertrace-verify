@@ -53,11 +53,11 @@ with sync_playwright() as p:
     page.locator("#tfile").set_input_files(ROOT/"examples/synthetic_fail.csv")
     page.locator("#trace").fill("manual text");page.evaluate("releaseReads.shift()()")
     page.wait_for_timeout(100);assert page.locator("#trace").input_value()=="manual text";dirty("edit while reading")
-    page.evaluate("File.prototype.text=()=>Promise.reject(new Error('synthetic read error'))")
+    page.evaluate("()=>{File.prototype.text=()=>Promise.reject(new Error('synthetic read error'))}")
     pass_now();page.locator("#tfile").set_input_files(ROOT/"examples/synthetic_fail.csv")
     page.wait_for_function("document.querySelector('#error').textContent.includes('synthetic read error')")
     dirty("read error");assert page.locator("#trace").input_value()==""
-    page.evaluate("File.prototype.text=realText")
+    page.evaluate("()=>{File.prototype.text=realText}")
     pass_now();page.locator("#pfile").set_input_files({"name":"oversize.mcv","mimeType":"text/plain","buffer":b"x"*(256*1024+1)})
     page.wait_for_function("document.querySelector('#error').textContent.includes('文件超出')")
     dirty("oversize file")

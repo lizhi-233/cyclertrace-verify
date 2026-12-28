@@ -9,3 +9,11 @@ invalidated: failed verification
 invalidated: pending read
 invalidated: switch while reading
 invalidated: edit while reading
+invalidated: read error
+invalidated: oversize file
+pass 通过
+fail 不通过
+insufficient 证据不足
+bdf 通过
+download JSON verified
+390px mobile viewport: pass; offline mode; no page errors

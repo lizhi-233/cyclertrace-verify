@@ -1,0 +1,13 @@
+invalidated: sample switch
+invalidated: protocol text
+invalidated: trace text
+invalidated: format
+invalidated: completeness
+invalidated: protocol file
+invalidated: trace file
+invalidated: failed verification
+invalidated: pending read
+invalidated: switch while reading
+invalidated: edit while reading
+
+Test harness error after these checks: Page.evaluate returned a function implementing a rejected Promise (synthetic read error); this was a test harness setup bug, not a verified product failure.

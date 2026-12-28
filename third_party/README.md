@@ -1,0 +1,3 @@
+# Third-party notices
+
+The generated standalone Wasm-GC demo includes compiled portions of MoonBit core (Apache-2.0; International Digital Economy Academy). Its upstream NOTICE is retained here; the standard Apache-2.0 text is LICENSE. The HTML packager embeds both for standalone redistribution. See https://github.com/moonbitlang/core and the installed version recorded in the verification log. No compiler binaries or full SDK redistributed. The project's algorithm implementations are original AI-assisted source; external references and licenses are in docs/pivot.md, with public experimental data provenance in docs/validation.md.

@@ -1,0 +1,101 @@
+=== Environment ===
+Linux x86_64
+moon 0.1.20261218 (6ec65ea 2026-12-18) <workspace>/moon-sdk-home/.moon/bin/moon
+moonc v1.0.0-rc3+59b6157b9 (2026-12-22) <workspace>/moon-sdk-home/.moon/bin/moonc
+moonrun 0.1.20261218 (6ec65ea 2026-12-18) <workspace>/moon-sdk-home/.moon/bin/moonrun
+v24.24.0
+Google Chrome for Testing 151.0.7922.34
+=== Formatting ===
+Finished. moon: ran 18 tasks, now up to date
+=== Build/type check ===
+Finished. moon: ran 8 tasks, now up to date
+=== Native unit and oracle tests ===
+Total tests: 93, passed: 93, failed: 0.
+=== Wasm-GC unit and oracle tests ===
+Total tests: 93, passed: 93, failed: 0.
+=== Native release and CLI integration ===
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  mooncell/verify/cmd/main  native  <workspace>/BatteryLab/_build/native/release/build/cmd/main/main.exe
+pass: exit 0, 0 diagnostic(s)
+fail: exit 1, 1 diagnostic(s)
+insufficient: exit 2, 8 diagnostic(s)
+BDF/generic equivalence: pass
+compile and state graph: pass
+protocol diff: pass
+batch aggregation: pass
+file overwrite protection and invalid options: pass
+=== Real public BDF reference (hypothesis only) ===
+Public BDF data SHA-256: 6b56bfa3dc0daa651f8982414b4146e17b691d42d6cf4b6d33c2b97b8bb96e28
+Real rows: 25162 segments: 4 verdict: insufficient
+Diagnostics: [('open_start', 2), ('open_end', 25163), ('duration', 22464)]
+Hypothesis test only; no independently supplied original protocol.
+=== Wasm-GC release and export integration ===
+Finished. moon: ran 3 tasks, now up to date
+Artifacts:
+  mooncell/verify/web  wasm-gc  <workspace>/BatteryLab/_build/wasm-gc/release/build/web/web.wasm
+Wasm-GC pass pass
+Wasm-GC fail fail
+Wasm-GC insufficient insufficient
+Wasm-GC bdf pass
+<workspace>/BatteryLab/dist/mooncell-verify.html
+=== Offline browser with desktop and mobile viewport ===
+pass 通过
+fail 不通过
+insufficient 证据不足
+bdf 通过
+download JSON verified
+390px mobile viewport: pass; offline mode; no page errors
+=== Local package archive, no publish ===
+Warning: 'repository' field is not set or empty in module manifest
+Running moon check ...
+Finished. moon: ran 7 tasks, now up to date
+Check passed
+CONTRIBUTING.md
+LICENSE
+README.en.md
+README.md
+cmd/main/main.mbt
+cmd/main/moon.pkg
+cmd/main/pkg.generated.mbti
+csv.mbt
+docs/api.md
+docs/contest.md
+docs/design.md
+docs/ecosystem.md
+docs/pivot.md
+docs/protocol.md
+docs/remaining.md
+docs/verification-model.md
+examples/cc_cv_rest.mcv
+examples/landt_observation_hypothesis.mcv
+examples/synthetic_bdf.csv
+examples/synthetic_fail.csv
+examples/synthetic_insufficient.csv
+examples/synthetic_pass.csv
+legacy/analysis.mbt
+legacy/import.mbt
+legacy/moon.pkg
+legacy/pkg.generated.mbti
+legacy/types.mbt
+monitor.mbt
+moon.mod
+moon.pkg
+numeric.mbt
+pkg.generated.mbti
+protocol.mbt
+report.mbt
+scripts/build_demo.py
+scripts/real_bdf_check.py
+scripts/smoke_browser.py
+scripts/smoke_cli.py
+scripts/smoke_wasm.mjs
+trace.mbt
+verdict.mbt
+verification/final-run.log
+verification/mooncakes-search.txt
+verify_wbtest.mbt
+web/demo.template.html
+web/moon.pkg
+web/web.mbt
+Package to <workspace>/BatteryLab/_build/publish/mooncell-verify-0.1.0.zip

@@ -1,0 +1,31 @@
+name: Verify source and behavior
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned MoonBit toolchain
+        run: |
+          curl --fail --location --retry 3 https://cli.moonbitlang.com/install/unix.sh -o /tmp/moonbit-install.sh
+          MOON_TOOLCHAIN_ROOT="$HOME/.moon" bash /tmp/moonbit-install.sh '1.0.0-rc3+59b6157b9'
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: moon version --all
+      - run: moon fmt --check
+      - run: moon check --target native --deny-warn
+      - run: moon test --target native --deny-warn
+      - run: moon test --target wasm-gc -p mooncell/verify --deny-warn
+      - run: moon build --target native --release
+      - run: python3 scripts/smoke_cli.py
+      - run: moon build --target wasm-gc --release web
+      - run: node scripts/smoke_wasm.mjs
+      - run: python3 scripts/build_demo.py

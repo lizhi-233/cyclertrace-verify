@@ -1,3 +1,5 @@
+> Historical BatteryLab exploratory design, superseded by [MoonCell Verify pivot](pivot.md). Not the current verification contract.
+
 # Design: auditable battery cycling analysis
 
 ## Domain boundary

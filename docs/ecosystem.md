@@ -1,3 +1,5 @@
+> Historical BatteryLab exploration. Current competition/novelty comparison: [pivot](pivot.md).
+
 # Ecosystem and design baseline
 
 Existing battery tools are more mature than this prototype. The [cellpy documentation](https://cellpy.readthedocs.io/en/v2.3.1/) covers cycler formats, per-cycle capacities, voltage curves and normalization; [summary column definitions](https://cellpy.readthedocs.io/en/stable/reference/summary_columns/) emphasize units, cycle-relative quantities and CE convention. [BEEP](https://github.com/TRI-AMDD/beep) supports battery cycler validation/structuring, featurization and lifetime prediction. These are references, not copied implementations. BatteryLab does not claim parity, novelty of electrochemical formulas, instrument-specific parsing or prediction.

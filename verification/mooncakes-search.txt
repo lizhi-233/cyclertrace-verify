@@ -1,0 +1,121 @@
+=== battery ===
+15 modules found
+jiujitong/solar-sim@0.3.0 (67 downloads)
+sujy123456/voltweave@0.1.0 (59 downloads)
+bobzhang/games@0.9.33 (1638 downloads)
+colmugx/ai-passport@0.3.1 (692 downloads)
+shop1111/moonohos_ohos@0.9.0 (172 downloads)
+liushiman1222/AgriDroneSwarm@0.2.0 (59 downloads)
+TVpoet/pareto@0.1.1 (9 downloads)
+Bobojy00/moonbit_factory_graph@0.2.1 (62 downloads)
+ks250206/moonMatlib@0.4.0 (62 downloads)
+lxyhgvb/moonbit-radioframe@0.2.0 (59 downloads)
+dgmlbtttt/iec104@0.2.1 (56 downloads)
+moonbit-community/proton_ext@0.12.1 (30117 downloads)
+suqinxi/voltweave@0.1.1 (47 downloads)
+sayoi7799/moon_nes@0.2.3 (100 downloads)
+sbqrre/moonbit-mcu-hal@0.2.1 (59 downloads)
+exit=0
+=== electrochem ===
+1 module found
+ks250206/moonMatlib@0.4.0 (62 downloads)
+exit=0
+=== protocol verification ===
+15 modules found
+mokomoking2501/profinet_master@0.1.0 (83 downloads)
+marianoguerra/atproto@0.1.3 (991 downloads)
+pangbit/moonpulsar@0.1.4 (152 downloads)
+Kali-Leo/moonbit-CryptoAssert@0.2.0 (79 downloads)
+Juwan-Hwang/moon-certified@0.1.1 (125 downloads)
+Duckweed/moon-mqtt@0.7.15 (520 downloads)
+finos/morphir-host@0.1.0 (76 downloads)
+thy1016/moonair@0.0.15 (301 downloads)
+mokomoking2501/isoproject@0.1.0 (55 downloads)
+moonbit-community/proton@0.12.1 (33721 downloads)
+mizchi/veri@0.4.0 (3274 downloads)
+lampclaw/minimoon@0.4.0 (369 downloads)
+XiLaiTL/skillpress@0.1.2 (81 downloads)
+wcx-dev-4837/moon-escpos@0.4.2 (70 downloads)
+darkmi/mooncaptcha@0.1.0 (44 downloads)
+exit=0
+=== runtime verification ===
+15 modules found
+zhanshishan/liweneval@0.1.1 (8 downloads)
+vicTop-cw/fist-mbt@0.3.17 (378 downloads)
+lampclaw/minimoon@0.4.0 (369 downloads)
+moonbit-community/proton@0.12.1 (33721 downloads)
+mizchi/veri@0.4.0 (3274 downloads)
+walkzzz/agentskills.mbt@0.1.1 (68 downloads)
+riantr/LunaFlow@0.1.55 (791 downloads)
+001-Elsa/medseal@0.6.0 (243 downloads)
+mokomoking2501/isoproject@0.1.0 (55 downloads)
+mizchi/wite@0.11.4 (67010 downloads)
+gaato/mttp@0.6.0 (2254 downloads)
+vectie/lunanexa@0.1.0 (57 downloads)
+vectie/moonmoon@0.1.0 (55 downloads)
+walkzzz/moon-cross@0.3.36 (36 downloads)
+gaato/mttp_async@0.1.0 (66 downloads)
+exit=0
+=== temporal logic ===
+6 modules found
+clbbbb/moon-mtl@0.1.1 (63 downloads)
+zhanshishan/liweneval@0.1.1 (8 downloads)
+vicTop-cw/fist-mbt@0.3.17 (378 downloads)
+riantr/moonbit_dowhy@0.0.125 (650 downloads)
+lwq443/moonbit-ocean-qc@0.3.0 (53 downloads)
+moonbitstack/moongl@0.3.2 (135 downloads)
+exit=0
+=== trace conformance ===
+15 modules found
+moonbitstack/moonmcp@0.3.4 (2665 downloads)
+qzx-cyber/moonbit-tradeclass@0.2.2 (60 downloads)
+123123213weqw/moon_tracealign@0.1.0 (25 downloads)
+mizchi/quint_connect@0.1.1 (4628 downloads)
+xingsiyi/processlens@0.3.0 (102 downloads)
+mokomoking2501/concord@0.1.0 (56 downloads)
+mokomoking2501/fieldbus_core@0.1.0 (62 downloads)
+zhanshishan/liwenfuel@0.5.1 (109 downloads)
+mokomoking2501/isoproject@0.1.0 (55 downloads)
+marianoguerra/tutuca@0.57.1 (1728 downloads)
+moonbitstack/moonstate@0.3.2 (1021 downloads)
+JSJ222/tus-core@0.1.1 (62 downloads)
+z23cc/webbit@0.5.0 (101 downloads)
+finos/morphir-host@0.1.0 (76 downloads)
+wdgodghl/moonantlr@0.2.4 (122 downloads)
+exit=0
+=== mooncell ===
+8 modules found
+icyaaaww/mooncell@0.1.0 (61 downloads)
+cn-xjr/mooncellmerge@0.1.0 (33 downloads)
+Zongzuixi114514/mooncollections@0.1.5 (93 downloads)
+uiwcvb/mooncollider@0.2.1 (75 downloads)
+Rindoncreate/mooncallgrind@0.1.0 (51 downloads)
+aloyscc/moon_cel@0.1.0 (57 downloads)
+2200732518gjy/moonwell@0.3.2 (102 downloads)
+CaptainK-65/moon-collate@0.2.1 (77 downloads)
+exit=0
+=== battery protocol ===
+6 modules found
+dgmlbtttt/iec104@0.2.1 (56 downloads)
+bobzhang/games@0.9.33 (1638 downloads)
+Bobojy00/moonbit_factory_graph@0.2.1 (62 downloads)
+lxyhgvb/moonbit-radioframe@0.2.0 (59 downloads)
+sbqrre/moonbit-mcu-hal@0.2.1 (59 downloads)
+NoahLiu/moonbit-libyue@0.5.12 (200 downloads)
+exit=0
+=== battery cycler ===
+5 modules found
+Bobojy00/moonbit_factory_graph@0.2.1 (62 downloads)
+bobzhang/games@0.9.33 (1638 downloads)
+sayoi7799/moon_nes@0.2.3 (100 downloads)
+ks250206/moonMatlib@0.4.0 (62 downloads)
+sbqrre/moonbit-mcu-hal@0.2.1 (59 downloads)
+exit=0
+=== celltrace ===
+2 modules found
+weopqrst/agent@0.5.1 (178 downloads)
+moonrockz/diagrams@0.8.0 (2513 downloads)
+exit=0
+=== cyclertrace ===
+No modules found.
+exit=0

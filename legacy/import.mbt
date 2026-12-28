@@ -23,7 +23,7 @@ fn phase_value(s : String) -> Phase? {
 
 ///|
 pub fn import_csv(text : String) -> Result[Input, String] {
-  let rows = parse_csv(text)
+  let rows = @verify.parse_csv(text)
   if rows.length() == 0 { return Err("empty CSV") }
   let head = rows[0]
   if head.error is Some(e) { return Err("invalid CSV header: " + e) }

@@ -1,0 +1,117 @@
+// Generated file, DON'T EDIT IT
+package "mooncell/verify/legacy"
+
+// Values
+pub fn analyze(Input, Config) -> Result[Analysis, String]
+
+pub fn default_config() -> Config
+
+pub fn import_csv(String) -> Result[Input, String]
+
+pub fn integer(String) -> Int32?
+
+pub fn interval_capacity(Double, Double, Double) -> Double
+
+pub fn interval_energy(Double, Double, Double, Double, Double) -> Double
+
+pub fn number(String) -> Double?
+
+pub fn positive(Double) -> Bool
+
+pub fn validate_config(Config) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+pub(all) struct Analysis {
+  accepted : Array[Sample]
+  curves : Array[CurvePoint]
+  cycles : Array[CycleMetrics]
+  issues : Array[Issue]
+  reference_cycle : Int32?
+  source_rows : Int32
+  rejected_rows : Int32
+}
+
+pub(all) struct Config {
+  mass_mg : Double?
+  max_gap_s : Double?
+  reference_cycle : Int32?
+  charge_positive : Bool
+  efficiency_mode : EfficiencyMode
+  rest_tolerance_mA : Double
+  voltage_min_V : Double?
+  voltage_max_V : Double?
+  min_dv_V : Double
+  nominal_mAh : Double?
+}
+
+pub(all) struct CurvePoint {
+  sample : Sample
+  segment : Int32
+  capacity_mAh : Double
+  delta_mAh : Double
+  integrated : Bool
+}
+
+pub(all) struct CycleMetrics {
+  cycle : Int32
+  charge_mAh : Double
+  discharge_mAh : Double
+  charge_mWh : Double
+  discharge_mWh : Double
+  charge_duration_s : Double
+  discharge_duration_s : Double
+  charge_intervals : Int32
+  discharge_intervals : Int32
+  usable : Bool
+  charge_specific_mAh_g : Double?
+  discharge_specific_mAh_g : Double?
+  efficiency_pct : Double?
+  retention_pct : Double?
+  discharge_rate_C : Double?
+}
+
+#derive(Eq)
+pub(all) enum EfficiencyMode {
+  DischargeOverCharge
+  ChargeOverDischarge
+}
+
+pub(all) struct Input {
+  samples : Array[Sample]
+  issues : Array[Issue]
+  invalid_records : Array[Int32]
+  source_rows : Int32
+}
+
+pub(all) struct Issue {
+  line : Int32
+  cycle : Int32?
+  code : String
+  message : String
+  severity : String
+}
+
+#derive(Eq)
+pub(all) enum Phase {
+  Charge
+  Discharge
+  Rest
+}
+pub fn Phase::label(Self) -> String
+
+pub(all) struct Sample {
+  line : Int32
+  record : Int32
+  cycle : Int32
+  phase : Phase
+  step : String
+  time_s : Double
+  current_mA : Double
+  voltage_V : Double
+}
+
+// Type aliases
+
+// Traits

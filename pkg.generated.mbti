@@ -1,49 +1,43 @@
 // Generated file, DON'T EDIT IT
-package "batterylab/battery_lab"
+package "mooncell/verify"
 
 // Values
+pub fn combine(Verdict, Verdict) -> Verdict
+
+pub fn compile_protocol(String) -> Result[Protocol, String]
+
 pub fn csv_escape(String) -> String
 
 pub fn csv_record(Array[String]) -> String
 
-pub fn default_config() -> Config
-
-pub fn import_csv(String) -> Result[Input, String]
+pub fn import_trace(String, TraceFormat) -> Result[Trace, String]
 
 pub fn integer(String) -> Int32?
+
+pub fn measured_interval(Double, Double) -> Interval
 
 pub fn number(String) -> Double?
 
 pub fn parse_csv(String) -> Array[CsvRow]
 
-pub fn positive(Double) -> Bool
+pub fn range_verdict(Interval, Bounds) -> Verdict
 
-pub fn validate_config(Config) -> Result[Unit, String]
+pub fn threshold_verdict(Interval, Comparison, Double) -> Verdict
+
+pub fn verify(Protocol, Trace, complete_asserted? : Bool) -> Report
 
 // Errors
 
 // Types and methods
-pub(all) struct Analysis {
-  accepted : Array[Sample]
-  curves : Array[CurvePoint]
-  cycles : Array[CycleMetrics]
-  issues : Array[Issue]
-  reference_cycle : Int32?
-  source_rows : Int32
-  rejected_rows : Int32
+pub(all) struct Bounds {
+  lo : Double
+  hi : Double
 }
 
-pub(all) struct Config {
-  mass_mg : Double?
-  max_gap_s : Double?
-  reference_cycle : Int32?
-  charge_positive : Bool
-  efficiency_mode : EfficiencyMode
-  rest_tolerance_mA : Double
-  voltage_min_V : Double?
-  voltage_max_V : Double?
-  min_dv_V : Double
-  nominal_mAh : Double?
+#derive(Eq)
+pub(all) enum Comparison {
+  AtLeast
+  AtMost
 }
 
 pub(all) struct CsvRow {
@@ -54,71 +48,133 @@ pub(all) struct CsvRow {
   error : String?
 }
 
-pub(all) struct CurvePoint {
-  sample : Sample
-  segment : Int32
-  capacity_mAh : Double
-  delta_mAh : Double
-  integrated : Bool
-}
-
-pub(all) struct CycleMetrics {
-  cycle : Int32
-  charge_mAh : Double
-  discharge_mAh : Double
-  charge_mWh : Double
-  discharge_mWh : Double
-  charge_duration_s : Double
-  discharge_duration_s : Double
-  charge_intervals : Int32
-  discharge_intervals : Int32
-  usable : Bool
-  charge_specific_mAh_g : Double?
-  discharge_specific_mAh_g : Double?
-  efficiency_pct : Double?
-  retention_pct : Double?
-  discharge_rate_C : Double?
+pub(all) struct Cutoff {
+  signal : Signal
+  op : Comparison
+  value : Double
 }
 
 #derive(Eq)
-pub(all) enum EfficiencyMode {
-  DischargeOverCharge
-  ChargeOverDischarge
+pub(all) enum Event {
+  Sample
+  Start
+  End
 }
 
-pub(all) struct Input {
-  samples : Array[Sample]
-  issues : Array[Issue]
-  invalid_records : Array[Int32]
-  source_rows : Int32
-}
-
-pub(all) struct Issue {
+pub(all) struct Finding {
+  verdict : Verdict
+  code : String
   line : Int32
-  cycle : Int32?
+  end_line : Int32
+  state : Int32?
+  protocol_line : Int32?
+  message : String
+  expected : String
+  observed : String
+}
+
+pub(all) struct ImportDiagnostic {
+  line : Int32
   code : String
   message : String
-  severity : String
+}
+
+pub(all) struct Interval {
+  lo : Double
+  hi : Double?
+}
+
+pub(all) struct Observation {
+  line : Int32
+  record : Int32
+  step : String?
+  time_s : Double?
+  current_A : Double?
+  voltage_V : Double?
+  elapsed_s : Double?
+  instrument_record : Int32?
+  event : Event
+}
+
+pub(all) struct Protocol {
+  name : String
+  states : Array[State]
+  max_gap_s : Double
+  current_error_A : Double
+  voltage_error_V : Double
+  time_error_s : Double
+  stop_latency_s : Double
+}
+
+pub(all) struct Report {
+  protocol : String
+  verdict : Verdict
+  expected_states : Int32
+  observed_segments : Int32
+  records : Int32
+  complete_asserted : Bool
+  findings : Array[Finding]
+  steps : Array[StepReport]
 }
 
 #derive(Eq)
-pub(all) enum Phase {
-  Charge
-  Discharge
-  Rest
+pub(all) enum Signal {
+  Current
+  Voltage
+  AbsCurrent
+  Elapsed
 }
-pub fn Phase::label(Self) -> String
+pub fn Signal::label(Self) -> String
 
-pub(all) struct Sample {
-  line : Int32
-  record : Int32
-  cycle : Int32
-  phase : Phase
-  step : String
-  time_s : Double
-  current_mA : Double
-  voltage_V : Double
+pub(all) struct State {
+  index : Int32
+  step : Step
+  next_state : Int32?
 }
+
+pub(all) struct Step {
+  id : String
+  line : Int32
+  current_A : Bounds
+  voltage_V : Bounds
+  duration_s : Bounds
+  cutoff : Cutoff?
+}
+
+pub(all) struct StepReport {
+  state : Int32
+  id : String
+  protocol_line : Int32
+  first_line : Int32
+  last_line : Int32
+  samples : Int32
+  duration_s : Interval?
+  current : Verdict
+  voltage : Verdict
+  duration : Verdict
+  cutoff : Verdict
+  verdict : Verdict
+}
+
+pub(all) struct Trace {
+  observations : Array[Observation]
+  diagnostics : Array[ImportDiagnostic]
+  format : TraceFormat
+}
+
+#derive(Eq)
+pub(all) enum TraceFormat {
+  Generic
+  Bdf
+}
+
+#derive(Eq)
+pub(all) enum Verdict {
+  Pass
+  Fail
+  Insufficient
+}
+pub fn Verdict::label(Self) -> String
 
 // Type aliases
 

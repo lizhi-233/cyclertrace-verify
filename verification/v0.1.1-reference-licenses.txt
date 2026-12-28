@@ -1,0 +1,15 @@
+ks250206/moonMatlib license: MIT URL: https://github.com/ks250206/moonMatlib
+xingsiyi/MoonProcessLens license: MIT URL: https://github.com/xingsiyi/MoonProcessLens
+123123213weqw/moon-tracealign license: Apache-2.0 URL: https://github.com/123123213weqw/moon-tracealign
+clbbbb/moon-mtl license: Apache-2.0 URL: https://github.com/clbbbb/moon-mtl
+icyaaaww/mooncell license: Apache-2.0 URL: https://github.com/icyaaaww/mooncell
+mldong/jeeflow-moon license: Apache-2.0 URL: https://github.com/mldong/jeeflow-moon
+paipai-Studio/BioSeqs license: Apache-2.0 URL: https://github.com/paipai-Studio/BioSeqs
+shiyunliu-battery/Battery-Data-Steward license: MIT URL: https://github.com/shiyunliu-battery/Battery-Data-Steward
+battery-data-alliance/battery-data-format license: Apache-2.0 URL: https://github.com/battery-data-alliance/battery-data-format
+TRI-AMDD/beep license: Apache-2.0 URL: https://github.com/TRI-AMDD/beep
+pybamm-team/PyBaMM license: BSD-3-Clause URL: https://github.com/pybamm-team/PyBaMM
+cellpy/cellpy unverified: HTTPError HTTP Error 404: Not Found
+DigiBatt/bmgen license: MIT URL: https://github.com/DigiBatt/bmgen
+nickovic/rtamt license: BSD-3-Clause URL: https://github.com/nickovic/rtamt
+cellpy correction: https://github.com/jepegit/cellpy ; current verified maintainer PyPI metadata https://pypi.org/project/cellpy/ and official docs https://cellpy.readthedocs.io/en/v1.x/ confirm MIT. Prior guessed organization/repo path returned 404; not used.

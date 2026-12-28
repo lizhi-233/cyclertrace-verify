@@ -1,8 +1,8 @@
-# MoonCell Verify
+# CyclerTrace Verify
 
 **以 MoonBit 实现的电池实验协议一致性验证引擎。** 不是电池容量计算器，也不是仪器控制软件。
 
-[English](README.en.md) · [DSL 规范](docs/protocol.md) · [判定模型](docs/verification-model.md) · [API](docs/api.md) · [竞品对照](docs/pivot.md) · [赛事核查](docs/contest.md) · [测试与真实数据](docs/validation.md)
+[English](README.en.md) · [DSL 规范](docs/protocol.md) · [判定模型](docs/verification-model.md) · [API](docs/api.md) · [竞品对照](docs/pivot.md) · [赛事核查](docs/contest.md) · [测试与真实数据](docs/validation.md) · [质量审查](docs/quality-audit.md) · [新手讲解](docs/learning-zh.md) · [发布清单](docs/release-checklist.md) · [版本说明](CHANGELOG.md)
 
 给定事先写好的实验工步协议和实际 CSV 记录，编译有限状态序列，核对观测工步次序、每个采样点的电流/电压、工步持续时间与截止条件，并返回：
 
@@ -48,7 +48,7 @@ moon build --target wasm-gc --release web
 python3 scripts/build_demo.py
 ```
 
-双击 `dist/mooncell-verify.html`，使用支持 Wasm-GC 和 JS String Builtins 的新版 Chromium 系浏览器。WebAssembly 引擎已内嵌在单一 HTML 中，不请求网络、不上传数据。可载入协议、CSV、切换三态样例、查看状态图／采样散点／源行诊断并下载 JSON。Python 仅用于打包 HTML，不参与验证计算。浏览器不支持相应特性时使用原生 CLI。
+双击 `dist/cyclertrace-verify.html`，使用支持 Wasm-GC 和 JS String Builtins 的新版 Chromium 系浏览器。WebAssembly 引擎已内嵌在单一 HTML 中，不请求网络、不上传数据。可载入协议、CSV、切换三态样例、查看状态图／采样散点／源行诊断并下载 JSON。Python 仅用于打包 HTML，不参与验证计算。浏览器不支持相应特性时使用原生 CLI。
 
 ## 项目结构
 
@@ -71,4 +71,7 @@ SINTEF Li-Gr / LANDT 公共 BDF 样本，25,162 行；按原 SHA-256 下载，�
 
 ## 许可和状态
 
-Apache-2.0（见 LICENSE）。MoonCell Verify 和模块名 `mooncell/verify` 暂定，公开命名需核对注册情况。当前为可运行的本地开发版，未报名、未公开仓库、未发布至 Mooncakes。竞赛需要参赛者理解代码、确认规则并完成公开的实质性开发与验收，奖金不保证。贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Apache-2.0（见 LICENSE）。展示名已采用 CyclerTrace Verify；模块名 `mooncell/verify` 仍为本地占位，公开命名需核对注册情况。当前为可运行的本地开发版，未报名、未公开仓库、未发布至 Mooncakes。竞赛需要参赛者理解代码、确认规则并完成公开的实质性开发与验收，奖金不保证。贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+
+**v0.1.1 更新：** 输入变化立即使旧报告、散点图、下载失效；修正小误差向内舍入、下溢和矛盾计时；限制协议 256 KiB、轨迹 8 MiB/50,000 行/128 列（详见协议规范），增加独立回归与资源测试。105 项同一组原生/Wasm-GC 测试。技术报告与真实 AI 辅助开发说明见 [AI_DEVELOPMENT.md](AI_DEVELOPMENT.md)。

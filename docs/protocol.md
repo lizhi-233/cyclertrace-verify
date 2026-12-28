@@ -52,3 +52,8 @@ time_s,step,current_A,voltage_V,step_time_s,event,record_index
 ```
 
 An instrument recording may omit step identifiers, boundary markers or time. Preserve source order. Non-monotonic time/index, missing records or gap exceeding declared bound are evidence defects, not automatic physical violations.
+
+
+## v0.1.1 input and export limits
+
+Verification import accepts up to 50,000 observation records, 128 CSV columns (including ignored extras), and 8 Mi code units of text. Protocol text: 256 Ki code units. CLI and file picker preflight cap regular files at 8 MiB and 256 KiB respectively. Browser text and core limits use code units, not UTF-8 byte counts; imported file sizes use bytes. CLI batch: at most 16 paths, 16 MiB aggregate bytes and 50,000 aggregate records. Over-limit inputs return input error (exit 3), never a partial pass. Low-level parse_csv remains an unbounded parser for trusted text. Memory is proportional to input and diagnostics; no streaming yet. JSON is lossless for report text; findings CSV prefixes potentially spreadsheet-formula-like text with an apostrophe to reduce formula injection. Review untrusted CSV before opening it in a spreadsheet.

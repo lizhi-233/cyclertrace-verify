@@ -1,6 +1,6 @@
 ///|
 let help : String =
-  #|MoonCell Verify 0.1.1
+  #|CyclerTrace Verify 0.1.1
   #|  verify PROTOCOL TRACE [--format generic|bdf] [--complete] [--report FILE] [--findings FILE]
   #|  compile PROTOCOL [--dot FILE]
   #|  diff OLD NEW

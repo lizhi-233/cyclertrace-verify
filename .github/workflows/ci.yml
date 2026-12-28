@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install pinned MoonBit toolchain
         run: |
           curl --fail --location --retry 3 https://cli.moonbitlang.com/install/unix.sh -o /tmp/moonbit-install.sh
@@ -19,13 +21,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: moon version --all
       - run: moon fmt --check
       - run: moon check --target native --deny-warn
       - run: moon test --target native --deny-warn
-      - run: moon test --target wasm-gc -p mooncell/verify --deny-warn
+      - run: moon check --target wasm-gc --deny-warn
+      - run: moon test --target wasm-gc --deny-warn
       - run: moon build --target native --release
       - run: python3 scripts/smoke_cli.py
+      - run: python3 scripts/audit_oracle.py
+      - run: python3 scripts/stress_audit.py
+      - run: python3 scripts/smoke_consumer.py
       - run: moon build --target wasm-gc --release web
       - run: node scripts/smoke_wasm.mjs
       - run: python3 scripts/build_demo.py
+      - name: Browser regression with pinned Playwright and Chrome for Testing
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install-deps chromium
+          curl --fail --location --retry 3 https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip -o /tmp/mooncell-chrome.zip
+          unzip -q /tmp/mooncell-chrome.zip -d /tmp/mooncell-chrome
+          CHROME_PATH=/tmp/mooncell-chrome/chrome-headless-shell-linux64/chrome-headless-shell python3 scripts/smoke_browser.py

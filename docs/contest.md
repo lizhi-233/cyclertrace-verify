@@ -35,3 +35,8 @@ Token 仅用于选手本次比赛、不得转让共享或用于无关私活，�
 原作者著作权/署名权保留；接受报名视为同意章程，入选展示可能被主办方用于署名宣传推广。奖励属赛事激励而非雇佣或买断；税务与发放确认由主办方规定。推荐奖励需符合推荐关系及双方验收规则，每人上限五位，不得刷奖。不联系外部方、不登记私人信息、不发布或正式参赛，直至用户确认。
 
 来源：[赛事官网](https://moonbitlang.github.io/Hackathon2026/)（12 月规则与 FAQ）、[正式章程 §5.1](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#HUC2d43wcoQzNixvIfEcU3NSnFc)、[§6](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#doxcn2gngK2YHoEx4NE4trYZ40Y)、[§7–9](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#doxcns76oTzE8vI3q5F8Gohxgme)。
+
+
+## Second-phase recheck
+
+Reopened the official webpage and the Feishu charter (still marked Dec 10) on 2026-12-29 Beijing, read §§5, 6, 7, 8, 9. No new December-specific fixed date visible. Section 6 adds the current 300-token/500-cash adjustment and prohibits repetitive, mechanical or fake record creation. Section 7 requires complete open source, actual history, OSI license, prior work/dependency attribution and lawful generated files/data. Section 9 additionally addresses false personal/project information, plagiarism, unlicensed content, misleading history, malicious or unsafe code, and serious dishonesty. §5.1 requires actual participant comprehension and personally written proposal; publicly continuous work is explicit on official website. We preserve local developmental history as local, not as prior public development. Current public authorization extends only to the source/Git history once local checks pass; no registry or application actions are approved.

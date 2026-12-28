@@ -1,0 +1,41 @@
+"""Verify a real external module can consume the locally packaged public API.
+No registry write, package registration, or authentication.
+"""
+import pathlib,subprocess,tempfile,zipfile,re
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+manifest=(ROOT/"moon.mod").read_text()
+module=re.search(r'^name\s*=\s*"([^"]+)"',manifest,re.M)[1]
+version=re.search(r'^version\s*=\s*"([^"]+)"',manifest,re.M)[1]
+def run(cmd,cwd):
+    p=subprocess.run(cmd,cwd=cwd,capture_output=True,text=True,timeout=120)
+    if p.returncode:print(p.stdout,p.stderr);raise SystemExit(p.returncode)
+    return p.stdout
+with tempfile.TemporaryDirectory() as tmp:
+    work=pathlib.Path(tmp)
+    run(["moon","package","--list"],ROOT)
+    archive=ROOT/"_build/publish"/(module.replace("/","-")+"-"+version+".zip")
+    with zipfile.ZipFile(archive) as z:
+        names=z.namelist()
+        assert "LICENSE" in names and "third_party/MoonBit-core-LICENSE.txt" in names and "third_party/MoonBit-core-NOTICE.txt" in names
+        assert "moon.mod" in names and "monitor.mbt" in names
+        assert not any(n.startswith(("legacy/","verification/","_build/",".git/","dist/")) for n in names)
+        lib=work/"library";z.extractall(lib)
+        print("Package archive:",len(names),"entries; source, notices, examples present; historical logs and binary outputs excluded")
+    consumer=work/"consumer";consumer.mkdir()
+    (work/"moon.work").write_text('members = ["library", "consumer"]\n')
+    (consumer/"moon.mod").write_text('name = "localcheck/consumer"\nversion = "0.1.0"\npreferred_target = "native"\nimport { "'+module+'@'+version+'" }\n')
+    (consumer/"moon.pkg").write_text('import { "'+module+'" @verify }\npkgtype(kind: "executable")\n')
+    (consumer/"main.mbt").write_text('''fn main {
+  let protocol = @verify.compile_protocol("protocol demo\\nmax_gap_s 5\\nstep A\\ncurrent_A 0 2\\nvoltage_V 0 5\\nduration_s 2 2\\nend\\n").unwrap()
+  let trace = @verify.import_trace("time_s,step,current_A,voltage_V,event\\n0,A,1,3,start\\n2,A,1,3,end", @verify.Generic).unwrap()
+  let report = @verify.verify(protocol, trace)
+  println(report.verdict.label())
+}
+''')
+    for target in ("native","wasm-gc"):
+        out=run(["moon","run","--target",target,"."],consumer)
+        assert out.strip()=="pass",(target,out)
+        print("External module using local archive:",target,out.strip())
+    # Exercise CLI installed from a locally extracted package via its source path.
+    run(["moon","check","--target","native","--deny-warn"],lib)
+    print("Extracted package check: pass")

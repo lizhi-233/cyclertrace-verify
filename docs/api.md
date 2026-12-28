@@ -30,3 +30,6 @@ fn check(protocol_src : String, trace_src : String) -> Result[String, String] {
 - `protocol_json`, `protocol_dot`, `report_json`, `findings_csv`, `diff_protocol` return serialization for diagnostics and integration.
 - Generated interface: `pkg.generated.mbti` (regenerate via `moon info`). The `web` adapter exports verify_text through Wasm-GC; no independent JavaScript verification logic. CLI performs filesystem IO only.
 - Module organization uses one composable pure library package with focused source files, separate native CLI and browser bridge. The project does not depend on non-core Mooncakes packages.
+
+
+External consuming module: run `python3 scripts/smoke_consumer.py` (creates local package ZIP, extracts it to a temporary workspace, imports the module through a separate consumer using moon.work, then runs on native and Wasm-GC). This performs no registry install or publish. When an actual authorized owner/name is chosen, change the module/imports and registry-dependent examples; do not advertise `moon add mooncell/verify` as currently downloadable. See release-checklist.md.

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MoonCell Verify · 电池实验协议一致性</title>
+<title>CyclerTrace Verify · 电池实验协议一致性</title>
 <style>
 :root{color-scheme:light;--ink:#142e38;--muted:#546b73;--surface:#fff;--line:#dbe8e9;--green:#007e6a;--red:#b23a48;--amber:#ac6d02}*{box-sizing:border-box}
 body{margin:0;background:#eef5f5;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1280px;margin:auto;padding:28px 22px 60px}
@@ -16,7 +16,7 @@ button:hover,.file:hover{background:#eff7f6}button.primary{background:#087b71;co
 @media(max-width:760px){main{padding:14px 10px 40px}header{padding:20px}.grid,.charts{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}textarea{height:220px}.card{padding:14px}}
 </style></head>
 <body><main>
-<header><div class="eyebrow">MoonBit · LOCAL TRACE VERIFICATION</div><h1>MoonCell Verify</h1><p>从预定实验协议到实际记录：核查工步、测量范围、持续时间和截止条件。区分明确违规、满足观测模型，以及证据不足。</p><span class="pill">离线 WebAssembly · 不上传实验数据</span></header>
+<header><div class="eyebrow">MoonBit · LOCAL TRACE VERIFICATION</div><h1>CyclerTrace Verify</h1><p>从预定实验协议到实际记录：核查工步、测量范围、持续时间和截止条件。区分明确违规、满足观测模型，以及证据不足。</p><span class="pill">离线 WebAssembly · 不上传实验数据</span></header>
 <div class="grid">
 <section class="card"><h2>01 / 实验协议</h2><div class="toolbar"><input aria-label="导入协议文件" id="pfile" type="file" accept=".mcv,.txt"><span class="muted">DSL 文本</span></div><textarea aria-label="协议文本" id="protocol" spellcheck="false"></textarea></section>
 <section class="card"><h2>02 / 实验轨迹</h2><div class="toolbar"><input aria-label="导入 CSV" id="tfile" type="file" accept=".csv,.txt"><select aria-label="数据格式" id="format"><option value="generic">通用 CSV</option><option value="bdf">BDF CSV</option></select></div><textarea aria-label="轨迹 CSV 文本" id="trace" spellcheck="false"></textarea></section>
@@ -38,11 +38,12 @@ button:hover,.file:hover{background:#eff7f6}button.primary{background:#087b71;co
 "use strict";
 const examples=__EXAMPLES_JSON__;const $=id=>document.getElementById(id);
 const cn={pass:"通过",fail:"不通过",insufficient:"证据不足"};
-let engine=null,lastReport=null,lastPlot=null,revision=0,reportRevision=-1;
+let engine=null,lastReport=null,lastPlot=null,revision=0,reportRevision=-1,lastInputs=null;
 const pending=new Map(),fileToken={protocol:0,trace:0};
+function inputSnapshot(){return JSON.stringify([$("protocol").value,$("trace").value,$("format").value,$("complete").checked]);}
 function refreshRun(){ $("run").disabled=!engine||pending.size>0; }
 function invalidate(message="输入已变更，请重新验证。"){
- revision++;reportRevision=-1;lastReport=null;lastPlot=null;$("result").hidden=true;$("download").disabled=true;
+ revision++;reportRevision=-1;lastReport=null;lastInputs=null;lastPlot=null;$("result").hidden=true;$("download").disabled=true;
  for(const id of ["verdict","metrics","states","stepRows","findingRows","findingCount","stride"])$(id).replaceChildren();
  $("verdict").className="status";
  for(const id of ["voltage","current"]){const c=$(id);c.getContext("2d").clearRect(0,0,c.width,c.height);}
@@ -85,7 +86,7 @@ function plot(canvas,pts,key,unit){
  for(const p of values){if(!map.has(p.step))map.set(p.step,map.size);c.fillStyle=palette[map.get(p.step)%palette.length];const x=l+(p.t-xmin)/(xmax-xmin)*(r-l),y=b-(p[key]-ymin)/(ymax-ymin)*(b-top);c.beginPath();c.arc(x,y,values.length>500?1.3:3,0,6.283);c.fill();}
 }
 function row(table,vals,classes){const tr=node("tr","");vals.forEach((v,i)=>tr.append(node("td",v,classes?.[i]||"")));table.append(tr);}
-function render(data){const r=data.report;lastReport=r;lastPlot=data.plot;reportRevision=revision;$("result").hidden=false;$("download").disabled=false;$("inputStatus").textContent="已验证当前输入。";$("verdict").textContent=cn[r.verdict];$("verdict").className="status "+r.verdict;
+function render(data){const r=data.report;lastReport=r;lastPlot=data.plot;reportRevision=revision;lastInputs=inputSnapshot();$("result").hidden=false;$("download").disabled=false;$("inputStatus").textContent="已验证当前输入。";$("verdict").textContent=cn[r.verdict];$("verdict").className="status "+r.verdict;
  $("metrics").replaceChildren();for(const [n,v] of [["记录",r.records],["预定状态",r.expected_states],["观测段",r.observed_segments],["诊断",r.findings.length]]){let el=node("div","","metric");el.append(node("h3",n),node("strong",v));$("metrics").append(el);}
  const byIndex=new Map(r.steps.map(s=>[s.state,s]));$("states").replaceChildren();for(const s of r.protocol.states){if(s.state>1)$("states").append(node("span","→","arrow"));const v=byIndex.get(s.state)?.verdict||"insufficient",el=node("div","","state "+v);el.append(node("strong",s.state+" · "+s.step),node("div",cn[v],"muted"));$("states").append(el);}
  $("stepRows").replaceChildren();for(const s of r.steps){let d=s.duration_bound_s;row($("stepRows"),[s.state+" / "+s.step,s.first_line+"–"+s.last_line,d?"["+num(d.lower)+", "+num(d.upper)+"]":"未知",cn[s.current],cn[s.voltage],cn[s.duration],cn[s.cutoff],cn[s.verdict]],["","","",s.current,s.voltage,s.duration,s.cutoff,s.verdict]);}
@@ -102,7 +103,7 @@ $("run").addEventListener("click",()=>{
   if(data.error)throw Error(data.error);render(data);
  }catch(e){invalidate("验证未完成，没有可下载的报告。");$("error").textContent=e.message||String(e);}
 });
-$("download").addEventListener("click",()=>{if(!lastReport||reportRevision!==revision||pending.size>0||$("result").hidden)return;let url=URL.createObjectURL(new Blob([JSON.stringify(lastReport,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="mooncell-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("download").addEventListener("click",()=>{if(!lastReport||reportRevision!==revision||pending.size>0||$("result").hidden)return;if(inputSnapshot()!==lastInputs){invalidate();return;}let url=URL.createObjectURL(new Blob([JSON.stringify(lastReport,null,2)],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="cyclertrace-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 window.addEventListener("resize",()=>{if(lastPlot&&!$("result").hidden){plot($("voltage"),lastPlot,"v","V");plot($("current"),lastPlot,"i","A");}});
 setExample("pass");const initialRevision=revision;
 (async()=>{try{const bytes=Uint8Array.from(atob("__WASM_BASE64__"),c=>c.charCodeAt(0));const {instance}=await WebAssembly.instantiate(bytes,{}, {builtins:["js-string"],importedStringConstants:"strings"});engine=instance.exports;refreshRun();$("run").textContent="运行一致性验证";if(revision===initialRevision&&pending.size===0)$("run").click();}catch(e){$("run").textContent="浏览器不支持此 Wasm-GC 引擎";$("error").textContent="请使用支持 Wasm-GC 和 JS String Builtins 的新版 Chromium，或运行原生 CLI。"+e.message;}})();

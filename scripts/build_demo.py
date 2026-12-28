@@ -6,7 +6,7 @@ template=(root/"web/demo.template.html").read_text()
 examples={k:(root/"examples"/name).read_text() for k,name in {
  "protocol":"cc_cv_rest.mcv","pass":"synthetic_pass.csv","fail":"synthetic_fail.csv","insufficient":"synthetic_insufficient.csv","bdf":"synthetic_bdf.csv"}.items()}
 payload=json.dumps(examples,ensure_ascii=False).replace("<","\\u003c")
-out=root/"dist/mooncell-verify.html";out.parent.mkdir(exist_ok=True)
-notices=html.escape((root/"LICENSE").read_text()+"\n\n"+(root/"third_party/MoonBit-core-NOTICE.txt").read_text())
+out=root/"dist/cyclertrace-verify.html";out.parent.mkdir(exist_ok=True)
+notices=html.escape((root/"LICENSE").read_text()+"\n\nMoonBit core license:\n"+(root/"third_party/MoonBit-core-LICENSE.txt").read_text()+"\n\n"+(root/"third_party/MoonBit-core-NOTICE.txt").read_text())
 out.write_text(template.replace("__NOTICES__",notices).replace("__WASM_BASE64__",base64.b64encode(wasm.read_bytes()).decode()).replace("__EXAMPLES_JSON__",payload))
 print(out)

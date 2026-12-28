@@ -11,9 +11,12 @@
 
 ## P2 — implemented subset
 - Wasm-GC portable core and offline browser artifact, state graph, measured trace scatter and report download. No server dependency.
-- Not done: performance benchmark/streaming on million-row files, additional material-experiment adapters, real Windows/Android-device verification, formal equivalence checker.
+- Not done: streaming and performance benchmark on million-row files (bounded 50,000-row stress now exercised), additional material-experiment adapters, real Windows/Android-device verification, formal equivalence checker.
 
 ## Competition gate (owner confirmation needed)
 - Confirm exact December registration/acceptance deadline, whether the organizer accepts local development followed by public history and what package/repository publication is required; official public page and the retrieved Feishu charter defer December dates to notices. The charter requires Mooncakes publication and a personally written proposal; clarify the single-project wording too. The current local commits reflect actual progression, not proof of public continuous development.
 - User to understand and explain state compiler, source alignment, uncertainty semantics; choose final repository/package name, identity and license. Ensure own GitHub ID matches group nickname and MoonBit365 login.
 - Only upon explicit approval: create public repository, publish package as explicitly required by the charter, formally register and submit. No remote Git, no fabricated commits/PRs/issues, no publishing or fees performed.
+
+
+v0.1.1: repeated official §5–9 check, local privacy/license scan and fresh restore; see release checklist. Owner approved conditional GitHub source/history publication after quality and privacy checks, not Mooncakes or formal submission. Actual public repo/account/hosted CI is a separate verified step. The identity/name in the local manifest remains provisional.

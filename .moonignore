@@ -1,0 +1,7 @@
+# The source repository retains historical exploration and audit logs.
+# Registry consumers only need active code, reproducible examples/docs and notices.
+legacy/
+verification/
+dist/
+output/
+*.bundle

@@ -65,6 +65,7 @@ if not args.baseline:
                 # conservative unknown is acceptable near an unrepresentable boundary.
                 add(f"fraction x={x!r} e={er!r} bounds={lo!r}:{hi!r}",spec(repr(lo),repr(hi),extra=f"current_error_A {er!r}"),trace(f"0,A,{x!r},3,0,start,1",f"2,A,{x!r},3,2,end,2"),verdict,check="conservative")
 failures=[]
+conservative=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp)
     for name,p,t,expected,code,check in cases:
@@ -74,7 +75,8 @@ with tempfile.TemporaryDirectory() as tmp:
         verdict=report.get("verdict","error" if proc.returncode==3 else f"exit {proc.returncode}")
         codes={f["code"] for f in report.get("findings",[])}
         ok=(verdict==expected or (check=="conservative" and verdict=="insufficient")) and (code is None or code in codes)
+        if ok and verdict!=expected:conservative+=1
         print(f"{'OK' if ok else 'MISMATCH'} {name}: expected {expected}, got {verdict}, codes={','.join(sorted(codes))}")
         if not ok:failures.append(name)
-print(f"{len(cases)-len(failures)}/{len(cases)} actual expectations met")
+print(f"{len(cases)-len(failures)}/{len(cases)} checks accepted; {len(cases)-len(failures)-conservative} exact verdict matches, {conservative} conservative unknowns only")
 if failures and not args.baseline:raise SystemExit(1)

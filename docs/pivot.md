@@ -31,3 +31,20 @@ Relevant MoonBit neighboring libraries:
 - [MoonCell](https://github.com/icyaaaww/mooncell) (Apache-2.0): spreadsheet formula analysis. Functional domain differs, but name may confuse. **MoonCell Verify remains a working name; CyclerTrace Verify is suggested before publication** (registry cyclertrace query returned no results at check time; no name reservation or guarantee).
 
 Reference/engineering-only licenses, as reported by GitHub repository metadata: jeeflow-moon Apache-2.0, BioSeqs Apache-2.0, moonMatlib MIT, Battery Data Steward MIT, BDF Apache-2.0, BEEP Apache-2.0, cellpy MIT, PyBaMM BSD-3-Clause, bmgen MIT, RTAMT BSD-3-Clause. No external source implementation copied, transplanted or loaded as a runtime dependency. The BDF headers are a data-format contract, not an implementation; only the public measurement reference is consumed by the optional validation script. Upstream data provenance is stated separately.
+
+
+## v0.1.1 independent second registry check
+
+Observed on Dec 29 Beijing in [captured registry output](../verification/v0.1.1-registry.txt):
+
+| Exact module and observed version | Implemented capability confirmed in public docs | Distinction / overlap |
+|---|---|---|
+| [ks250206/moonMatlib 0.4.0](https://mooncakes.io/docs/ks250206/moonMatlib) | materials numerical analysis, electrochemistry and plotting | no new claim about battery metrics; downstream protocol evidence rather than derived quantities |
+| [xingsiyi/processlens 0.3.0](https://mooncakes.io/docs/xingsiyi/processlens) | process maps, event-log alignment, Petri nets, declarative policies | overlap in trace conformance and explanations; our specific A/V/s interval predicates and cutoff latency on sampled BDF steps |
+| [123123213weqw/moon_tracealign 0.1.0](https://mooncakes.io/docs/123123213weqw/moon_tracealign) | discrete Petri-net edit-cost optimal alignment with replayable witness | ours intentionally does not repair log or assign a minimum edit cost; finite ordered state identities and physical range evidence |
+| [clbbbb/moon-mtl 0.1.1](https://mooncakes.io/docs/clbbbb/moon-mtl) | bounded past metric temporal logic, Boolean events, witnesses, independent reference | overlapping runtime verification methods; our typed battery protocol/CSV, interval measurement bounds, terminal cutoff semantics and trace rows, not a general MTL implementation |
+| [icyaaaww/mooncell 0.1.0](https://mooncakes.io/docs/icyaaaww/mooncell) | spreadsheet formula anomaly detection and before/after comparison | unrelated subject but clear brand collision; avoid MoonCell name at public stage |
+
+CyclerTrace and cyclertrace_verify searches produced zero modules; exact owner namespace remains unregistered/unconfirmed. Recommendation: display name CyclerTrace Verify, GitHub repository cyclertrace-verify, Mooncakes module OWNER/cyclertrace_verify (OWNER must match an actual authorized Mooncakes account). The current manifest retains provisional mooncell/verify until owner confirms identity/name; no reservation or remote request. A registry search is not exhaustive or a trademark clearance.
+
+License metadata refreshed from [upstream repos](../verification/v0.1.1-reference-licenses.txt). cellpy's correct primary repository is [jepegit/cellpy](https://github.com/jepegit/cellpy); [maintainer documentation](https://cellpy.readthedocs.io/en/v1.x/) confirms MIT, as does [verified PyPI metadata](https://pypi.org/project/cellpy/).

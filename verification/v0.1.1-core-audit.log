@@ -87,4 +87,4 @@ OK fraction x=1024.0 e=0.125 bounds=1024.0:1024.0: expected insufficient, got in
 OK fraction x=1024.0 e=0.125 bounds=1023.9999999999999:1024.0000000000002: expected insufficient, got insufficient, codes=current_range
 OK fraction x=1024.0 e=0.125 bounds=1024.0:1024.25: expected insufficient, got insufficient, codes=current_range
 OK fraction x=1024.0 e=0.125 bounds=1024.25:1024.5: expected fail, got fail, codes=current_range
-89/89 actual expectations met
+89/89 checks accepted; 86 exact verdict matches, 3 conservative unknowns only

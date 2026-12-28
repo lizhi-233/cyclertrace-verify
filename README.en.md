@@ -1,4 +1,4 @@
-# MoonCell Verify
+# CyclerTrace Verify
 
 An evidence-aware **battery experiment protocol trace verification engine** implemented in MoonBit. [中文 README](README.md).
 
@@ -30,7 +30,7 @@ node scripts/smoke_wasm.mjs
 python3 scripts/build_demo.py
 ```
 
-Open `dist/mooncell-verify.html` in a modern Chromium browser supporting Wasm-GC and JS String Builtins. The file embeds exactly the MoonBit engine, uses no server or remote resources, and provides state visualization, sampled current/voltage scatter plots and report download. No data is uploaded. Python packages the HTML only.
+Open `dist/cyclertrace-verify.html` in a modern Chromium browser supporting Wasm-GC and JS String Builtins. The file embeds exactly the MoonBit engine, uses no server or remote resources, and provides state visualization, sampled current/voltage scatter plots and report download. No data is uploaded. Python packages the HTML only.
 
 ## Scope and evidence
 
@@ -39,3 +39,6 @@ Input is one cell/test per file. Generic and BDF column subsets are supported; v
 All bundled demonstration traces are labeled synthetic. A separate reproducible check processes the public SINTEF LANDT BDF measurement (25,162 rows, checksum pinned) against a **hypothesis, not independently known experimental ground truth**. Its result is insufficient. The original data are not bundled. The predecessor BatteryLab calculation prototype is isolated in `legacy/` and not claimed as new contribution.
 
 Apache-2.0. This is a local, unpublished candidate release. Public repository, registration, package publication and contest submission require the owner's confirmation.
+
+
+**v0.1.1:** invalidates prior reports on every input change, rejects stale file reads, fixes inward uncertainty rounding, zero underflow and contradictory cutoff timing, adds bounded input handling and independent oracle/large-file/browser regression tests. See [quality audit](docs/quality-audit.md), [resource limits](docs/protocol.md), [release checklist](docs/release-checklist.md), [changelog](CHANGELOG.md) and [AI disclosure](AI_DEVELOPMENT.md).

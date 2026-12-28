@@ -8,7 +8,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch(**options)
     context=browser.new_context(viewport={"width":1280,"height":900},offline=True,accept_downloads=True)
     page=context.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto((ROOT/"dist/mooncell-verify.html").as_uri());page.wait_for_selector("#result",state="visible",timeout=15000)
+    page.goto((ROOT/"dist/cyclertrace-verify.html").as_uri());page.wait_for_selector("#result",state="visible",timeout=15000)
     def dirty(label):
         assert not page.locator("#result").is_visible(),label
         assert page.locator("#download").is_disabled(),label
@@ -66,7 +66,7 @@ with sync_playwright() as p:
         assert page.locator("#verdict").inner_text()==expected
         print(name,expected)
     with page.expect_download() as info:page.locator("#download").click()
-    d=info.value;assert d.suggested_filename=="mooncell-report.json"
+    d=info.value;assert d.suggested_filename=="cyclertrace-report.json"
     assert json.load(open(d.path()))["verdict"]=="pass"
     print("download JSON verified")
     if os.environ.get("SCREENSHOT_DIR"):

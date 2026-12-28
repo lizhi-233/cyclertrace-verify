@@ -1,4 +1,20 @@
-# Validation report — v0.1.0, 2026-12-29 Beijing
+# Validation report — v0.1.1 and historical v0.1.0
+
+## Current release candidate
+
+- 105 distinct MoonBit test cases: 105/105 native and 105/105 Wasm-GC, not 210 different tests. See final restore log for actual commands.
+- Independent CLI audit: 17 specified cases including seven reproduced v0.1.0 mismatches; v0.1.1 all 17 match. Plus 72 Fraction cases with exact expectation or explicitly conservative unknown; see v0.1.1-core-audit.log for raw outcomes.
+- Actual browser regressions exercise sample switch, text editing, file import, format, completeness, canceled or failed file reads, oversize, failed verification and report download. Logs retained; original stale download reproduced.
+- Bounded stress: 50k valid and 50k rows each with two violations, plus invalid resource cases. See actual v0.1.1-stress.log.
+- Fresh SDK install (pinned versions), local archive consumed by an external module natively and in Wasm-GC, package extraction checked, restored bundle verification. Public registry upload/install and hosted CI are not yet verified here.
+- Genuine public BDF check re-executed on v0.1.1: same pinned hash, 25,162 rows, 4 segments, insufficient against hypothesis. No new experiments.
+
+Current reproduction commands: `moon fmt --check`, `moon check --target native --deny-warn`, `moon check --target wasm-gc --deny-warn`, `moon test --target native --deny-warn`, `moon test --target wasm-gc --deny-warn`, `moon build --target native --release`, `python3 scripts/smoke_cli.py`, `python3 scripts/audit_oracle.py`, `python3 scripts/stress_audit.py`, `python3 scripts/smoke_consumer.py`, `moon build --target wasm-gc --release web`, `node scripts/smoke_wasm.mjs`, `python3 scripts/build_demo.py`; optionally `python3 scripts/real_bdf_check.py` (public input only) and `CHROME_PATH=... python3 scripts/smoke_browser.py`.
+
+See [quality audit](quality-audit.md), [release checklist](release-checklist.md) and [change log](../CHANGELOG.md).
+
+## Historical v0.1.0, 2026-12-29 Beijing
+
 
 This is a factual local run report, not a contest acceptance decision. The full sequence output is in [verification/final-run.log](../verification/final-run.log), with machine-specific absolute path prefix redacted; test counts and outcomes unchanged.
 

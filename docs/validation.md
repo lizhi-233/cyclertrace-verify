@@ -1,6 +1,9 @@
-# Validation report — v0.1.1 and historical v0.1.0
+# Validation report — 0.1.2
 
-## Current release candidate
+See [current results and run links](evidence.md). Reproduction commands below apply to the current checkout.
+
+## Historical baseline 0.1.1
+
 
 - 105 distinct MoonBit test cases: 105/105 native and 105/105 Wasm-GC, not 210 different tests. See final restore log for actual commands.
 - Independent CLI audit: 17 specified cases including seven reproduced v0.1.0 mismatches; v0.1.1 all 17 match. Plus 72 Fraction cases with exact expectation or explicitly conservative unknown; see v0.1.1-core-audit.log for raw outcomes.

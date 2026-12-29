@@ -1,6 +1,6 @@
 # Pivot: MoonCell Verify (working name)
 
-Owner changed scope on 2026-12-29, after three genuine local commits. CSV parser and numeric validation reusable; previous exploratory integration prototype is retained in legacy/ and history, not the contest's claim. No remote actions.
+Owner changed scope on 2026-12-29, after three genuine local commits. CSV parser and numeric validation reusable; previous exploratory integration prototype is retained in legacy/ and history, not the contest's claim. This section describes the original local pivot.
 
 ## Comparison (public documentation; not exhaustive)
 | Project | Main role | Relation to Verify |
@@ -45,6 +45,6 @@ Observed on Dec 29 Beijing in [captured registry output](../verification/v0.1.1-
 | [clbbbb/moon-mtl 0.1.1](https://mooncakes.io/docs/clbbbb/moon-mtl) | bounded past metric temporal logic, Boolean events, witnesses, independent reference | overlapping runtime verification methods; our typed battery protocol/CSV, interval measurement bounds, terminal cutoff semantics and trace rows, not a general MTL implementation |
 | [icyaaaww/mooncell 0.1.0](https://mooncakes.io/docs/icyaaaww/mooncell) | spreadsheet formula anomaly detection and before/after comparison | unrelated subject but clear brand collision; avoid MoonCell name at public stage |
 
-CyclerTrace and cyclertrace_verify searches produced zero modules; exact owner namespace remains unregistered/unconfirmed. Recommendation: display name CyclerTrace Verify, GitHub repository cyclertrace-verify, Mooncakes module OWNER/cyclertrace_verify (OWNER must match an actual authorized Mooncakes account). The current manifest retains provisional mooncell/verify until owner confirms identity/name; no reservation or remote request. A registry search is not exhaustive or a trademark clearance.
+On 2026-12-29 a fresh moon search for cyclertrace returned no match. Searches for electrochemistry, processlens and csv still surfaced moonMatlib 0.4.0, processlens 0.3.0 and [justjavac/csv 0.1.0](https://mooncakes.io/docs/justjavac/csv) respectively. CSV decoding is a shared prerequisite. A concrete distinguishing test is the delayed discharge fixture. Both readings are within the allowed voltage range and the step ID is correct, yet the cutoff witness and subsequent row establish a delay violation. This is a comparison of advertised capabilities, not an exhaustive absence claim or a benchmark. The candidate namespace is lizhi-233/cyclertrace_verify pending owner verification.
 
 License metadata refreshed from [upstream repos](../verification/v0.1.1-reference-licenses.txt). cellpy's correct primary repository is [jepegit/cellpy](https://github.com/jepegit/cellpy); [maintainer documentation](https://cellpy.readthedocs.io/en/v1.x/) confirms MIT, as does [verified PyPI metadata](https://pypi.org/project/cellpy/).

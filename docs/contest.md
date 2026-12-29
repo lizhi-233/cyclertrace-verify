@@ -1,6 +1,6 @@
 # MoonBit 2026–2027 黑客松：核实记录与参赛前置条件
 
-核查于北京时间 2026-12-29；先读取[赛事官网](https://moonbitlang.github.io/Hackathon2026/)，后在云浏览器成功打开[正式章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd)（显示 12 月 10 日更新）。本文件为规则摘要，不是申报书。
+核查于北京时间 2026-12-29；先读取[赛事官网](https://moonbitlang.github.io/Hackathon2026/)，后通过浏览器复核[正式章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd)（显示 12 月 10 日更新）。本文件为规则摘要，不是申报书。
 
 ## 报名、资格与时间
 
@@ -12,31 +12,31 @@
 ## 奖励
 
 官网与章程 §6 的 2026 年 12 月更新：通过初审后是价值 ¥300 的 MoonBit365 Token（官网说次日发放），本期通过最终验收后 ¥500 现金，合计支持价值 ¥800，不是现金 ¥800。§5 中旧 ¥150 + ¥350 的文字明确注明已由 §6 调整。启动支持不代表最终验收。季度、半年、年度奖独立评选与叠加；参赛者需满足主要贡献者要求。未核实个人资格与具体发放税务，不保证获奖。
-Token 仅用于选手本次比赛、不得转让共享或用于无关私活，官网写明发放起三个月内使用。本项目未领取或使用竞赛 Token。
+Token 仅用于选手本次比赛、不得转让共享或用于无关私活，官网写明发放起三个月内使用。个人领取情况需本人确认。
 
 ## 月度验收逐项核对（章程 §5.1、§7）
 
 | 要求 | 当前验证状态 |
 |---|---|
 | MoonBit 主要实现 | 已实现：解析、逻辑、数学、报告和 Wasm 引擎均 MoonBit |
-| GitHub 公开访问，真实合理历史 | 本地真实 Git bundle 已备；尚未公开，需批准 |
-| 结构清楚，声明核心功能可运行 | P0 已实现；P1/P2 剩余明确，不虚报 |
+| GitHub 公开访问，真实合理历史 | [公开历史](https://github.com/lizhi-233/cyclertrace-verify/commits/main/)，最初 12 次为本地开发后推送，后续公开迭代 |
+| 结构清楚，声明核心功能可运行 | [架构、输入、报告与限制](evidence.md) |
 | README 安装、用法、可复现示例 | 中英文和技术文档齐全 |
-| 持续集成覆盖检查、构建、测试 | CI workflow 已编写，等价本地命令实跑；公开 CI 尚未运行 |
+| 持续集成覆盖检查、构建、测试 | [公开 CI 已通过](https://github.com/lizhi-233/cyclertrace-verify/actions/runs/52440565601)，旧 Actions 有 Node 20 弃用警告 |
 | 至少一个可运行示例 | 合成三态、BDF 样例以及离线 Wasm 演示已运行 |
-| 测试覆盖核心路径 | 独立测试与实际 CLI/Wasm 核验见 validation.md |
-| **发布至 mooncakes.io** | 章程明确要求；尚未发布，需批准并确认模块名 |
+| 测试覆盖核心路径 | 双目标各 108/108，详见 [实测](evidence.md) |
+| **发布至 mooncakes.io** | 章程明确要求；尚未发布，详见[账号、授权与安装核验](release-checklist.md) |
 | OSI 认可许可证，注明来源及许可 | Apache-2.0，文档注明参考与真实数据来源；发布前由本人确认 |
 
 禁止与成熟 MoonBit 项目高度重复而无增量、重复参赛无新增、空壳及拆分无意义提交、机械生成无法解释、作弊、违反授权许可。官方建议通过 Mooncakes 或赛事查重工具检索；本项目另有 [竞品对照](pivot.md) 与 registry 查重记录。非旁路抄袭、不表述为全新理论。季度评审关注工程完整度、技术贡献、生态增量和验证能力（旧季度公布四项各 25 分，最终以当期通知为准）；**参赛者本人需实际掌握并贡献**，不能将 AI 完成的内容描述为本人独立写完。
 
 ## 其他章程要点
 
-原作者著作权/署名权保留；接受报名视为同意章程，入选展示可能被主办方用于署名宣传推广。奖励属赛事激励而非雇佣或买断；税务与发放确认由主办方规定。推荐奖励需符合推荐关系及双方验收规则，每人上限五位，不得刷奖。不联系外部方、不登记私人信息、不发布或正式参赛，直至用户确认。
+原作者著作权/署名权保留；接受报名视为同意章程，入选展示可能被主办方用于署名宣传推广。奖励属赛事激励而非雇佣或买断；税务与发放确认由主办方规定。推荐奖励需符合推荐关系及双方验收规则，每人上限五位，不得刷奖。GitHub 源码与演示已公开。正式报名与 Mooncakes 发布需分别核实。
 
 来源：[赛事官网](https://moonbitlang.github.io/Hackathon2026/)（12 月规则与 FAQ）、[正式章程 §5.1](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#HUC2d43wcoQzNixvIfEcU3NSnFc)、[§6](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#doxcn2gngK2YHoEx4NE4trYZ40Y)、[§7–9](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd#doxcns76oTzE8vI3q5F8Gohxgme)。
 
 
-## Second-phase recheck
+## 2026-12-29 复核
 
-Reopened the official webpage and the Feishu charter (still marked Dec 10) on 2026-12-29 Beijing, read §§5, 6, 7, 8, 9. No new December-specific fixed date visible. Section 6 adds the current 300-token/500-cash adjustment and prohibits repetitive, mechanical or fake record creation. Section 7 requires complete open source, actual history, OSI license, prior work/dependency attribution and lawful generated files/data. Section 9 additionally addresses false personal/project information, plagiarism, unlicensed content, misleading history, malicious or unsafe code, and serious dishonesty. §5.1 requires actual participant comprehension and personally written proposal; publicly continuous work is explicit on official website. We preserve local developmental history as local, not as prior public development. Current public authorization extends only to the source/Git history once local checks pass; no registry or application actions are approved.
+已逐项重读飞书 §5.1 阶段三以及官网十二月说明。九项中第 8 项仍缺正式发布证据，其他八项有工程材料可查，资格与通过结果由主办方决定。§3.2 的原意为每人原则上提交三个参赛项目。请本人核实单项目资格、十二月截止、初审前已有工作的认定，并按真实情况区分早期本地开发与公开迭代。未代办报名或提交申报书。

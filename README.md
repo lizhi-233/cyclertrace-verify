@@ -1,5 +1,7 @@
 # CyclerTrace Verify
 
+[在线运行](https://lizhi-233.github.io/cyclertrace-verify/) · [验收证据与架构图](docs/evidence.md) · [GitHub Actions](https://github.com/lizhi-233/cyclertrace-verify/actions/workflows/ci.yml)
+
 **以 MoonBit 实现的电池实验协议一致性验证引擎。** 不是电池容量计算器，也不是仪器控制软件。
 
 [English](README.en.md) · [DSL 规范](docs/protocol.md) · [判定模型](docs/verification-model.md) · [API](docs/api.md) · [竞品对照](docs/pivot.md) · [赛事核查](docs/contest.md) · [测试与真实数据](docs/validation.md) · [质量审查](docs/quality-audit.md) · [新手讲解](docs/learning-zh.md) · [发布清单](docs/release-checklist.md) · [版本说明](CHANGELOG.md)
@@ -16,10 +18,16 @@
 
 ## 快速运行
 
+无需安装即可试用在线演示。点击「放电迟停」→「运行一致性验证」→「定位记录」，查看为何 CSV 第 3–4 行证明延迟超限。把第 3 行 2.98 改为 3.05 再运行，对比判定。详见[三分钟教程](docs/evidence.md)。
+
+从源码运行需要 Git、MoonBit 和兼容的 C 编译器。推荐 Linux。此版本的 Windows 原生运行库要求 MSVC，没有它可直接测试 Wasm-GC。
+
 1. 安装 [MoonBit 官方工具链](https://www.moonbitlang.com/download)。测试版本：`moonc v1.0.0-rc3+59b6157b9`（2026-12-22）、`moon 0.1.20261218`。Windows 请从官方入口安装，并在 PowerShell 运行下列命令；实际测试平台见验证报告。
-2. 在仓库根目录运行：
+2. 获取源码并执行检查，已有仓库可跳过前两行。
 
 ```sh
+git clone https://github.com/lizhi-233/cyclertrace-verify.git
+cd cyclertrace-verify
 moon version --all
 moon check --target native --deny-warn
 moon test --target native --deny-warn
@@ -71,7 +79,6 @@ SINTEF Li-Gr / LANDT 公共 BDF 样本，25,162 行；按原 SHA-256 下载，�
 
 ## 许可和状态
 
-Apache-2.0（见 LICENSE）。展示名已采用 CyclerTrace Verify；模块名 `mooncell/verify` 仍为本地占位，公开命名需核对注册情况。当前为可运行的本地开发版，未报名、未公开仓库、未发布至 Mooncakes。竞赛需要参赛者理解代码、确认规则并完成公开的实质性开发与验收，奖金不保证。贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+[Apache-2.0](LICENSE)。公开源码候选版 0.1.2，模块名 `lizhi-233/cyclertrace_verify`。Mooncakes 账号归属待核实，尚未正式发布。可用 `python3 scripts/smoke_consumer.py` 从本地 ZIP 验证外部模块调用。仅需 Wasm 时加 `--wasm-only`。详见[发布清单](docs/release-checklist.md)。
 
-
-**v0.1.1 更新：** 输入变化立即使旧报告、散点图、下载失效；修正小误差向内舍入、下溢和矛盾计时；限制协议 256 KiB、轨迹 8 MiB/50,000 行/128 列（详见协议规范），增加独立回归与资源测试。105 项同一组原生/Wasm-GC 测试。技术报告与真实 AI 辅助开发说明见 [AI_DEVELOPMENT.md](AI_DEVELOPMENT.md)。
+[0.1.2 实测](docs/evidence.md) 覆盖同一组 108 项原生和 Wasm-GC 测试。新增工步计时矛盾检查和放电迟停案例。参阅 [AI 辅助说明](AI_DEVELOPMENT.md) 和[贡献指南](CONTRIBUTING.md)。

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — public source candidate, 2026-12-29 Beijing
+
+- Reject inconsistent elapsed-time evidence at step start and across missing optional readings. Add three regression tests.
+- Set the repository and candidate module name. Test packaged consumers and support Wasm-only development.
+- Add a synthetic discharge case, linked source diagnostics, and a live single-file demo. See [evidence](docs/evidence.md).
+
 ## 0.1.1 — local release candidate, 2026-12-29 Beijing
 
 - Reproduced and fixed stale browser report: changing any input invalidates report, chart, verdict and download; async file processing cancels stale reads and prevents verification during import. Actual historical failure and updated regression logs in verification/.

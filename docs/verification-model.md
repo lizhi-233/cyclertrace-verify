@@ -35,3 +35,7 @@ For voltage/current cutoff, evaluate the last observed sample of a closed step. 
 ## 5. Result composition
 
 FAIL outranks INSUFFICIENT, which outranks PASS. Report JSON contains compiled protocol, every finding with physical trace line range, state index, DSL line, allowed interval and observation interval where available, and per-state observed sample counts and checks. State 0/line 0 not a data location (global diagnostics use null state and line 0). Source line is starting physical CSV line, including quoted newlines. All major scientific assumptions are stated in the protocol/report; a sample pass is not proof of battery safety, entire trace authenticity or regulatory compliance.
+
+### Clock consistency (0.1.2)
+
+At an explicit or trusted start the elapsed reading must include zero within its own error. The wall clock and the start refer to one instant. An elapsed reading of 2 s with ±1 s uncertainty contradicts that marker even when the global timestamp is uncertain. Within a segment each elapsed upper bound must reach the largest prior lower bound. Missing optional readings do not reset this constraint. These are necessary consistency checks, not a general clock reconstruction algorithm. Two new regressions reproduced false passes before the fix. The touching-interval case guards against rejecting a possible shared endpoint.

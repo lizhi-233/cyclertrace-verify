@@ -123,6 +123,7 @@ fn timing(
   if first.event == Start || complete_start {
     start_lo = Some(sub_bound(t0, e, false))
   }
+  let mut elapsed_floor = 0.0
   for i in 0..<seg.points.length() {
     let point = seg.points[i]
     if (point.event == Start && i != 0) ||
@@ -130,6 +131,17 @@ fn timing(
       return None
     }
     if point.elapsed_s is Some(s) && point.time_s is Some(t) {
+      // A start marker and its elapsed reading refer to the SAME instant.
+      // Absolute timestamp error cannot explain nonzero elapsed at start.
+      if i == 0 && (first.event == Start || complete_start) && s > e {
+        return None
+      }
+      // A nondecreasing elapsed sequence must fit all observed intervals,
+      // including across absent readings. Equality allows a shared endpoint.
+      if add_bound(s, e, true) < elapsed_floor {
+        return None
+      }
+      elapsed_floor = max2(elapsed_floor, sub_bound(s, e, false))
       let lo = sub_bound(sub_bound(t, s, false), e + e, false)
       let hi = add_bound(sub_bound(t, s, true), e + e, true)
       if !lo.is_finite() || !hi.is_finite() {

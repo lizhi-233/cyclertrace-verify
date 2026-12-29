@@ -89,3 +89,36 @@ test "adversarial formula-like step identifier is escaped only in CSV" {
   assert_true(findings_csv(r).contains("'=1+1"))
   assert_true(report_json(p0(), r).stringify().contains("=1+1"))
 }
+
+///|
+fn elapsed_audit(rows : String) -> Report {
+  let p = compile_protocol(
+    "protocol clocks\nmax_gap_s 10\ntime_error_s 1\nstep A\ncurrent_A 0 2\nvoltage_V 0 5\nduration_s 0 10\nend",
+  ).unwrap()
+  let t = import_trace(
+    "time_s,step,current_A,voltage_V,event,step_time_s\n" + rows,
+    Generic,
+  ).unwrap()
+  verify(p, t)
+}
+
+///|
+test "elapsed at explicit start must admit zero" {
+  let r = elapsed_audit("10,A,1,3,start,2\n14,A,1,3,end,4")
+  assert_true(r.verdict == Insufficient)
+  assert_true(r.steps[0].duration_s is None)
+}
+
+///|
+test "elapsed reversal beyond both errors across optional blanks" {
+  let r = elapsed_audit(
+    "10,A,1,3,start,0\n14,A,1,3,sample,6\n14,A,1,3,sample,\n14,A,1,3,end,3",
+  )
+  assert_true(r.verdict == Insufficient)
+}
+
+///|
+test "touching elapsed intervals still permit a consistent clock" {
+  let r = elapsed_audit("10,A,1,3,start,1\n14,A,1,3,sample,5\n14,A,1,3,end,3")
+  assert_true(r.verdict == Pass)
+}

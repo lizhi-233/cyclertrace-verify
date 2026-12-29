@@ -35,3 +35,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert existing.read_bytes()==before
     run("verify",protocol,"examples/synthetic_pass.csv","--format","bad",code=3)
     print("file overwrite protection and invalid options: pass")
+    delay=json.loads(run("verify","examples/discharge_delay.mcv","examples/synthetic_delay.csv",code=1).stdout)
+    assert [(f["code"],f["line"],f["end_line"]) for f in delay["findings"]]==[("late_cutoff",3,4)]
+    print("discharge latency and mA conversion: pass")

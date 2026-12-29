@@ -12,7 +12,7 @@ with sync_playwright() as p:
     def dirty(label):
         assert not page.locator("#result").is_visible(),label
         assert page.locator("#download").is_disabled(),label
-        for id in ("verdict","metrics","states","stepRows","findingRows","findingCount","stride"):
+        for id in ("summary","verdict","metrics","states","stepRows","findingRows","findingCount","stride"):
             assert page.locator("#"+id).inner_text()=="",(label,id)
         assert page.evaluate("""["voltage","current"].every(id=>{const c=document.getElementById(id);
           return !c.getContext("2d").getImageData(0,0,c.width,c.height).data.some(Boolean)})"""),label
@@ -65,6 +65,11 @@ with sync_playwright() as p:
         page.locator(f"[data-example={name}]").click();page.locator("#run").click()
         assert page.locator("#verdict").inner_text()==expected
         print(name,expected)
+    page.locator("[data-example=delay]").click();page.locator("#run").click()
+    assert "late_cutoff" in page.locator("#summary").inner_text()
+    page.locator("#summary button").first.click()
+    assert page.locator("#trace").evaluate("e=>e.value.slice(e.selectionStart,e.selectionEnd)")=="2,D,-500,2.98,sample"
+    pass_now()
     with page.expect_download() as info:page.locator("#download").click()
     d=info.value;assert d.suggested_filename=="cyclertrace-report.json"
     assert json.load(open(d.path()))["verdict"]=="pass"

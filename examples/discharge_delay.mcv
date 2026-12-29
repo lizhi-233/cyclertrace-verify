@@ -1,0 +1,12 @@
+# Synthetic discharge audit. Negative current denotes discharge here only.
+# Deliberately late stop for regression testing. Never use to operate a cell.
+protocol discharge_delay
+max_gap_s 2
+stop_latency_s 1
+voltage_error_V 0.01
+step D
+ current_A -0.55 -0.45
+ voltage_V 2.8 4.2
+ duration_s 2 6
+ cutoff voltage_V <= 3.0
+end

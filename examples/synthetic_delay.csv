@@ -1,0 +1,4 @@
+time_s,step,current_mA,voltage_V,event
+0,D,-500,3.20,start
+2,D,-500,2.98,sample
+4,D,-500,2.95,end

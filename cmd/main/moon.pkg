@@ -1,5 +1,5 @@
 import {
-  "mooncell/verify",
+  "lizhi-233/cyclertrace_verify" @verify,
   "moonbitlang/core/env",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/stdio",

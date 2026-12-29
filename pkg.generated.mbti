@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "mooncell/verify"
+package "lizhi-233/cyclertrace_verify"
 
 import {
   "moonbitlang/core/json",

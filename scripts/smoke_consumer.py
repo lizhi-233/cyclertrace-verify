@@ -1,7 +1,10 @@
 """Verify a real external module can consume the locally packaged public API.
 No registry write, package registration, or authentication.
 """
-import pathlib,subprocess,tempfile,zipfile,re
+import argparse,pathlib,subprocess,tempfile,zipfile,re
+parser=argparse.ArgumentParser()
+parser.add_argument("--wasm-only",action="store_true",help="Skip native execution on hosts without a supported C compiler")
+args=parser.parse_args()
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 manifest=(ROOT/"moon.mod").read_text()
 module=re.search(r'^name\s*=\s*"([^"]+)"',manifest,re.M)[1]
@@ -32,10 +35,10 @@ with tempfile.TemporaryDirectory() as tmp:
   println(report.verdict.label())
 }
 ''')
-    for target in ("native","wasm-gc"):
+    for target in (("wasm-gc",) if args.wasm_only else ("native","wasm-gc")):
         out=run(["moon","run","--target",target,"."],consumer)
         assert out.strip()=="pass",(target,out)
         print("External module using local archive:",target,out.strip())
-    # Exercise CLI installed from a locally extracted package via its source path.
+    # Type-check the extracted module including its native entry point.
     run(["moon","check","--target","native","--deny-warn"],lib)
     print("Extracted package check: pass")

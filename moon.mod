@@ -1,6 +1,8 @@
-name = "mooncell/verify"
+name = "lizhi-233/cyclertrace_verify"
 
-version = "0.1.1"
+version = "0.1.2"
+
+repository = "https://github.com/lizhi-233/cyclertrace-verify"
 
 readme = "README.md"
 

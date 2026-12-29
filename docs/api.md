@@ -1,9 +1,9 @@
 # API guide
 
-The library module name is provisionally `mooncell/verify`. Import in `moon.pkg`:
+The library module name for this release candidate is `lizhi-233/cyclertrace_verify`. Import in `moon.pkg`:
 
 ```
-import { "mooncell/verify" @verify }
+import { "lizhi-233/cyclertrace_verify" @verify }
 ```
 
 Use `@verify.compile_protocol(text)` and `@verify.import_trace(csv_text, @verify.Generic)` or `@verify.Bdf`. Both return `Result[... , String]`; handle Err explicitly. Feed the typed Protocol and Trace to `@verify.verify(protocol, trace, complete_asserted=false)`. Pure deterministic computation; no network or file access. `complete_asserted` deliberately defaults false.
@@ -14,7 +14,7 @@ fn check(protocol_src : String, trace_src : String) -> Result[String, String] {
     Ok(p) => p
     Err(e) => return Err(e)
   }
-  let trace = match @verify.import_trace(trace_src, Generic) {
+  let trace = match @verify.import_trace(trace_src, @verify.Generic) {
     Ok(t) => t
     Err(e) => return Err(e)
   }
@@ -32,4 +32,4 @@ fn check(protocol_src : String, trace_src : String) -> Result[String, String] {
 - Module organization uses one composable pure library package with focused source files, separate native CLI and browser bridge. The project does not depend on non-core Mooncakes packages.
 
 
-External consuming module: run `python3 scripts/smoke_consumer.py` (creates local package ZIP, extracts it to a temporary workspace, imports the module through a separate consumer using moon.work, then runs on native and Wasm-GC). This performs no registry install or publish. When an actual authorized owner/name is chosen, change the module/imports and registry-dependent examples; do not advertise `moon add mooncell/verify` as currently downloadable. See release-checklist.md.
+External consuming module: run `python3 scripts/smoke_consumer.py` (creates local package ZIP, extracts it to a temporary workspace, imports the module through a separate consumer using moon.work, then runs on native and Wasm-GC). This performs no registry install or publish.

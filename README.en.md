@@ -11,7 +11,7 @@ Install the [MoonBit toolchain](https://www.moonbitlang.com/download). Tested: m
 ```sh
 moon check --target native --deny-warn
 moon test --target native --deny-warn
-moon test --target wasm-gc -p mooncell/verify --deny-warn
+moon test --target wasm-gc -p lizhi-233/cyclertrace_verify --deny-warn
 moon run --target native cmd/main -- verify examples/cc_cv_rest.mcv examples/synthetic_pass.csv
 moon run --target native cmd/main -- verify examples/cc_cv_rest.mcv examples/synthetic_bdf.csv --format bdf
 moon run --target native cmd/main -- compile examples/cc_cv_rest.mcv --dot states.dot

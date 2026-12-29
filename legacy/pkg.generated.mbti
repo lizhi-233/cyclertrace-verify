@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "mooncell/verify/legacy"
+package "lizhi-233/cyclertrace_verify/legacy"
 
 // Values
 pub fn analyze(Input, Config) -> Result[Analysis, String]

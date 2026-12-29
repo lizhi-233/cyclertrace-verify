@@ -50,7 +50,7 @@ From the source directory:
 moon fmt --check
 moon check --target native --deny-warn
 moon test --target native --deny-warn
-moon test --target wasm-gc -p mooncell/verify --deny-warn
+moon test --target wasm-gc -p lizhi-233/cyclertrace_verify --deny-warn
 moon build --target native --release
 python3 scripts/smoke_cli.py
 python3 scripts/real_bdf_check.py
